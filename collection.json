@@ -1,0 +1,9 @@
+{
+ "maj": "2026-12-27",
+ "parfums": {
+  "bois-imperial": {"nom": "Bois Impérial", "maison": "Essential Parfums", "conc": "Eau de parfum", "fam": ["boisé", "aromatique", "épicé"], "tete": ["basilic thaï", "pamplemousse", "poivre timut"], "coeur": ["vétiver", "georgywood", "petalia"], "fond": ["akigalawood", "patchouli", "ambrofix"], "jus": "#7d9a78", "poids": null, "src": "https://www.allyours.com/en/products/essential-parfums-bois-imperial"},
+  "jabal-al-toubad": {"nom": "Jabal Al Toubad", "maison": "Arabian Oud", "conc": "Eau de parfum", "fam": ["ambré", "floral", "boisé"], "tete": ["encens", "poivre rose", "bergamote", "rose"], "coeur": ["ylang-ylang", "fleur d'oranger", "tubéreuse", "muguet", "jasmin"], "fond": ["patchouli", "santal", "vanille", "ambre", "musc"], "jus": "#b8552e", "poids": null, "src": "https://www.fragrantica.fr/parfum/Arabian-Oud/Jabal-Al-Toubad-127565.html"},
+  "linterdit-elixir": {"nom": "L'Interdit Élixir", "maison": "Givenchy", "conc": "Eau de parfum", "fam": ["floral", "gourmand", "boisé"], "tete": ["cerise noire", "amande amère"], "coeur": ["fleur d'oranger", "tubéreuse", "jasmin", "bois de chêne"], "fond": ["rhum", "davana", "vanille"], "jus": "#8c0f22", "poids": null, "src": "https://www.parfumo.com/Perfumes/Givenchy/l-interdit-elixir"},
+  "jadore-lor": {"nom": "J'adore L'Or", "maison": "Dior", "conc": "Parfum", "fam": ["floral"], "tete": [], "coeur": ["fleur d'oranger", "jasmin grandiflorum", "rose centifolia"], "fond": [], "jus": "#f0c24b", "poids": null, "src": "https://www.sephora.fr/p/j-adore-l-or---essence-de-parfum-692098.html"}
+ }
+}
