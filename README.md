@@ -45,7 +45,7 @@ Ce sont des repères, pas des mesures.
 
 ## La météo
 
-Avec une ville ou une position, l'appli lit la météo du moment sur [Open-Meteo](https://open-meteo.com/) et note de 0 à 5 si chaque parfum, et le duo, vont avec la température ressentie.
+Avec une ville ou une position, l'appli lit la météo du moment sur [Open-Meteo](https://open-meteo.com/), ou sur [MET Norway](https://api.met.no/) si le premier ne répond pas, et note de 0 à 5 si chaque parfum, et le duo, vont avec la température ressentie.
 
 Chaque parfum a une température idéale : moitié d'après ses familles (agrume 28 °C, floral 20 °C, boisé 13 °C, ambré 7 °C…), moitié d'après son poids. Jusqu'à 3 °C d'écart, il a 5 sur 5. Au-delà, la note baisse, plus vite s'il fait trop chaud que s'il fait trop froid.
 
@@ -72,6 +72,6 @@ La lecture des captures se fait sur l'appareil avec [Tesseract.js](https://githu
 
 ## Crédits
 
-Data: [10ML Fragrance Index](https://10ml.com/perfume-api). Notes : [Scento](https://www.scento.com/fr/developers/api-parfum) et Perfume Picks (perfumepicks.app). Météo : [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Lecture de texte : Tesseract.js et Tesseract, licence Apache 2.0 (`lecture/LICENSE-tesseract.txt`).
+Data: [10ML Fragrance Index](https://10ml.com/perfume-api). Notes : [Scento](https://www.scento.com/fr/developers/api-parfum) et Perfume Picks (perfumepicks.app). Météo : [Open-Meteo](https://open-meteo.com/) et [MET Norway](https://api.met.no/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), températures arrondies et ressenti calculé. Lecture de texte : Tesseract.js et Tesseract, licence Apache 2.0 (`lecture/LICENSE-tesseract.txt`).
 
 Règles inspirées des guides de layering de [Scentbird](https://www.scentbird.com/blog/how-to-layer-fragrances/) et de [la parfumeuse Pia Long](https://www.aol.com/articles/layer-perfumes-create-own-signature-173427342.html). Police Ysabeau Office, licence SIL OFL 1.1 (`polices/OFL.txt`).

@@ -294,7 +294,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(
 <label for="lieu-q">Ou écris ta ville<input type="search" id="lieu-q" autocomplete="address-level2" spellcheck="false" enterkeyhint="search"></label><ul id="lieu-l"></ul></div>
 <p id="lieu-etat" role="status" hidden></p>
 <label for="lieu-temp"><span id="lieu-temp-t"></span><input type="range" id="lieu-temp" min="-10" max="42" step="1" value="18"></label><button type="button" class="b" id="lieu-ok">Utiliser cette température</button>
-<p class="petit" id="lieu-info">Météo fournie par <a href="https://open-meteo.com/">Open-Meteo</a>. Ta position est arrondie à une dizaine de kilomètres et gardée sur cet appareil.</p></div></dialog>
+<p class="petit" id="lieu-info">Météo fournie par <a href="https://open-meteo.com/">Open-Meteo</a>, ou <a href="https://api.met.no/">MET Norway</a> s’il ne répond pas. Ta position est arrondie à une dizaine de kilomètres et gardée sur cet appareil.</p></div></dialog>
 
 <dialog id="fiche" aria-labelledby="fiche-t"><div class="haut"><h2 id="fiche-t"></h2><button type="button" data-ferme aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#croix"/></svg></button></div>
 <form class="corps" id="formulaire">
@@ -499,22 +499,29 @@ const gouttes=n=>el('span',{cls:'gouttes','aria-hidden':'true'},[1,2,3,4,5].map(
 const coteM=n=>el('span',{cls:'cote m','data-n':String(niveauM(n))},sur5(n));
 const bouton=(t,f,cls='b')=>el('button',{type:'button',cls,onclick:f},t);
 function rendreMeteo(r){const z=$('#meteo');z.hidden=!r;if(!r)return;
- if(!meteo){z.replaceChildren(el('b',{},'Et avec la météo ?'),el('p',{},etatM==='attente'?'Je regarde le temps qu’il fait…':etatM==='panne'?'La météo ne répond pas pour l’instant.':'Dis où tu es : l’appli note sur 5 si le temps s’y prête, puis calcule un score global.'),...(etatM==='attente'?[]:[el('div',{cls:'rang'},etatM==='panne'&&bouton('Réessayer',()=>prendreMeteo(true)),bouton(etatM==='panne'?'Changer de ville':'Ajouter la météo',ouvrirLieu,'b'+(etatM?'':' plein')))]));return}
+ if(!meteo){z.replaceChildren(el('b',{},'Et avec la météo ?'),el('p',{},etatM==='attente'?'Je regarde le temps qu’il fait…':etatM==='panne'?'La météo ne répond pas pour l’instant. Tu peux aussi régler la température toi-même.':'Dis où tu es : l’appli note sur 5 si le temps s’y prête, puis calcule un score global.'),...(etatM==='attente'?[]:[el('div',{cls:'rang'},etatM==='panne'&&bouton('Réessayer',()=>prendreMeteo(true)),bouton(etatM==='panne'?'Changer':'Ajouter la météo',ouvrirLieu,'b'+(etatM?'':' plein')))]));return}
  const T=idealDuo(r),x=noteMeteo(T),g=scoreGlobal(r,x.n),gn=g>=70?2:g>=50?1:0,[mot,icone]=ciel(),app=r.est.length?'≈ ':'';
  z.replaceChildren(el('div',{cls:'m-tete'},ico(icone),el('p',{},el('b',{},`${meteo.t} °C${mot?', '+mot:''}`),[meteo.lieu,meteo.r!==meteo.t&&`ressenti ${meteo.r} °C`].filter(Boolean).join(', ')),bouton('Changer',ouvrirLieu,'lien')),
   el('div',{cls:'m-note'},el('b',{},'Météo du duo'),gouttes(x.n),el('strong',{},sur5(x.n))),el('p',{},phraseMeteo(T,x,true)),
   el('ul',{cls:'m-seuls'},[r.bas,r.haut].map(p=>el('li',{},el('span',{},`${p.aff} seul`),coteM(meteoDe(p).n)))),
   el('div',{cls:'m-global','data-n':String(gn)},el('b',{},`Score global : ${app}${g} sur 100`),el('p',{},r.n===0?'Non. Ces deux-là ne matchent pas, quel que soit le temps.':gn===2?'Oui, tu peux les porter maintenant.':gn===1?r.n===2?'Ils matchent, mais le temps s’y prête moyennement. Reste léger.':'Possible, à petite dose.':`Pas maintenant. Garde ce duo pour un temps plus ${x.d>0?'frais':'doux'}.`),el('small',{},`70 % layering (${r.sc} sur 100) et 30 % météo (${sur5(x.n)})${Math.round(.7*r.sc+6*x.n)>g?`, limité à ${g} car ${niveauM(x.n)<r.n?'la météo ne suit pas':r.n<niveauM(x.n)?'le layering ne suit pas':'aucun des deux n’est vraiment bon'}`:''}.`)),
-  !meteo.main&&el('p',{cls:'credit'},'Météo : ',el('a',{href:'https://open-meteo.com/'},'Open-Meteo')))}
+  !meteo.main&&el('p',{cls:'credit'},'Météo : ',meteo.src?el('a',{href:'https://api.met.no/'},'MET Norway'):el('a',{href:'https://open-meteo.com/'},'Open-Meteo'),', ',el('a',{href:'https://creativecommons.org/licenses/by/4.0/deed.fr'},'CC BY 4.0')))}
+// Deux services : Open-Meteo, puis l'institut météo norvégien si le premier ne répond pas (il limite les appels par adresse Internet, souvent partagée en 4G et 5G)
+async function lireJson(u){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const x=await fetch(u,{signal:c.signal});if(!x.ok)throw 0;return await x.json()}finally{clearTimeout(t)}}
+const METEOS=[async o=>{const m=(await lireJson(`https://api.open-meteo.com/v1/forecast?latitude=${o.lat}&longitude=${o.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&timezone=auto`)).current;return{t:m.temperature_2m,r:m.apparent_temperature,h:m.relative_humidity_2m??50,code:m.weather_code??null,jour:m.is_day!==0,src:0}},
+ async o=>{const L=(await lireJson(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${o.lat}&lon=${o.lon}`)).properties.timeseries,loin=x=>Math.abs(Date.parse(x.time)-Date.now()),u=L.reduce((a,b)=>loin(b)<loin(a)?b:a),d=u.data.instant.details,t=d.air_temperature,h=d.relative_humidity,y=(u.data.next_1_hours||u.data.next_6_hours)?.summary?.symbol_code||'';
+  // ressenti calculé avec l'humidité et le vent (température apparente de Steadman)
+  return{t,r:t+.33*h/100*6.105*Math.exp(17.27*t/(237.7+t))-.7*(d.wind_speed||0)-4,h,code:/thunder/.test(y)?95:/snow|sleet/.test(y)?/showers/.test(y)?85:73:/showers/.test(y)?80:/rain/.test(y)?63:/fog/.test(y)?45:/^cloudy/.test(y)?3:/partly/.test(y)?2:/fair/.test(y)?1:/clear/.test(y)?0:null,jour:!/night/.test(y),src:1}}];
 // Météo du lieu choisi, gardée une demi-heure
 async function prendreMeteo(force){const o=lire('layering.lieu');if(!o){meteo=null;etatM='';return}
  if(o.main!=null){meteo={t:o.main,r:o.main,h:50,code:null,jour:true,lieu:'Température que tu as choisie',main:true,quand:Date.now()};etatM='';rendre();return}
  const g=lire('layering.temps');if(!force&&g&&g.cle===o.lat+','+o.lon&&Date.now()-g.quand<18e5){if(meteo?.quand!==g.quand){meteo=g;etatM='';rendre()}return}
  if(!meteo){etatM='attente';rendre()}
- const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
- try{const x=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${o.lat}&longitude=${o.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day&timezone=auto`,{signal:c.signal});if(!x.ok)throw 0;const m=(await x.json()).current;if(typeof m?.apparent_temperature!=='number')throw 0;
-  meteo={t:Math.round(m.temperature_2m),r:Math.round(m.apparent_temperature),h:m.relative_humidity_2m??50,code:m.weather_code??null,jour:m.is_day!==0,lieu:o.lieu,cle:o.lat+','+o.lon,quand:Date.now()};etatM='';noter('layering.temps',meteo)}
- catch{if(!meteo||Date.now()-meteo.quand>3*36e5){meteo=null;etatM='panne'}}finally{clearTimeout(t)}rendre()}
+ const cle=o.lat+','+o.lon;let m=null;for(const f of METEOS){try{m=await f(o);if(!Number.isFinite(m.t)||!Number.isFinite(m.r))m=null}catch{m=null}if(m)break}
+ const vu=lire('layering.lieu');if(vu?.lat+','+vu?.lon!==cle)return; // le lieu a changé pendant la requête
+ if(m){meteo={...m,t:Math.round(m.t),r:Math.round(m.r),lieu:o.lieu,cle,quand:Date.now()};etatM='';noter('layering.temps',meteo)}
+ else if(!meteo||Date.now()-meteo.quand>3*36e5){meteo=null;etatM='panne'}
+ rendre()}
 const dansLieu=t=>{const e=$('#lieu-etat');e.textContent=typo(t);e.hidden=!t},degres=()=>{$('#lieu-temp-t').textContent=typo(`${SITE?'Ou règle':'Règle'} la température : ${$('#lieu-temp').value} °C`)};
 function ouvrirLieu(){$('#lieu-auto').hidden=$('#lieu-info').hidden=!SITE;$('#lieu-q').value='';$('#lieu-l').replaceChildren();dansLieu('');if(meteo)$('#lieu-temp').value=meteo.r;degres();$('#lieu').showModal()}
 function choisirLieu(o){noter('layering.lieu',o);meteo=null;$('#lieu').close();prendreMeteo(true)}
