@@ -8,7 +8,10 @@ async function mcp(nom,u){dit('=== '+nom+' '+u);try{let x=await post(u,{id:1,met
  x=await post(u,{id:2,method:'tools/list',params:{}},h);const j=JSON.parse(await lit(x));dit('outils '+x.status+' '+j.result.tools.map(t=>t.name+' '+JSON.stringify(t.inputSchema.properties)).join('\n   ').slice(0,3500))}catch(e){dit('BLOQUÉ : '+e.message)}dit('')}
 const U='https://mcp.perfumepicks.app';let n=9;
 const outil=async(name,args)=>{const t0=performance.now(),x=await post(U,{id:++n,method:'tools/call',params:{name,arguments:args}}),t=await lit(x);dit('### '+name+' '+JSON.stringify(args)+' → '+x.status+' '+Math.round(performance.now()-t0)+' ms');return t};
-(async()=>{const Q=new URLSearchParams(location.search);if(Q.get('d')){dit(await outil('get_fragrance',{slug_or_name:Q.get('d')}));dit('FINI');return}
- if(Q.get('s')){dit(await outil('search_fragrances',{query:Q.get('s'),limit:10}));dit('FINI');return}
- for(const q of(Q.get('l')||'').split('|').filter(Boolean)){const t=await outil('search_fragrances',{query:q,limit:5});let r=t;try{const j=JSON.parse(t),c=j.result.content?.[0]?.text,k=j.result.structuredContent||JSON.parse(c);r=JSON.stringify((k.results||k.fragrances||k).map?.(f=>[f.name,f.brand||f.brand_name,f.slug])||k).slice(0,700)}catch(e){r=t.slice(0,500)}dit(r)}dit('FINI')})();
+const court=a=>(a||[]).join(', ');
+(async()=>{S.textContent='';for(const q of(new URLSearchParams(location.search).get('n')||'').split('|').filter(Boolean)){const l=[];
+ try{const x=await post(U,{id:++n,method:'tools/call',params:{name:'search_fragrances',arguments:{query:q,limit:4}}}),k=JSON.parse(JSON.parse(await lit(x)).result.content[0].text),L=k.results||k.fragrances||[];l.push('PP recherche: '+L.map(f=>f.name+' ['+f.brand+']').join(' ; '));
+  if(L[0]){const y=await post(U,{id:++n,method:'tools/call',params:{name:'get_fragrance',arguments:{slug_or_name:L[0].slug}}}),f=JSON.parse(JSON.parse(await lit(y)).result.content[0].text).fragrance;l.push('PP '+f.name+': '+court(f.notes?.top)+' / '+court(f.notes?.heart)+' / '+court(f.notes?.base))}}catch(e){l.push('PP erreur '+e.message)}
+ try{const j=await(await fetch('https://mcp.10ml.com/api/v1/perfumes/'+encodeURIComponent(q)+'?format=detailed')).json(),f=j.perfume;l.push(f?'10ML '+f.name+': '+court(f.pyramid?.top)+' / '+court(f.pyramid?.heart)+' / '+court(f.pyramid?.base):'10ML rien')}catch(e){l.push('10ML erreur '+e.message)}
+ dit('# '+q+'\n'+l.join('\n'))}dit('FINI')})();
 </script></body></html>
