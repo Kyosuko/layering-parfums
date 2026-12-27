@@ -51,7 +51,7 @@ Chaque parfum a une température idéale : moitié d'après ses familles (agrume
 
 Le score global compte 70 % de layering et 30 % de météo. Il reste dans la zone du moins bon des deux, donc il n'est vert que si les deux sont verts.
 
-La position est arrondie à une dizaine de kilomètres et reste sur l'appareil.
+La position est arrondie à une dizaine de kilomètres avant d'être envoyée au service météo. L'appli la garde seulement sur l'appareil.
 
 ## Les notes des parfums ajoutés
 

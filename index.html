@@ -294,7 +294,7 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(
 <label for="lieu-q">Ou écris ta ville<input type="search" id="lieu-q" autocomplete="address-level2" spellcheck="false" enterkeyhint="search"></label><ul id="lieu-l"></ul></div>
 <p id="lieu-etat" role="status" hidden></p>
 <label for="lieu-temp"><span id="lieu-temp-t"></span><input type="range" id="lieu-temp" min="-10" max="42" step="1" value="18"></label><button type="button" class="b" id="lieu-ok">Utiliser cette température</button>
-<p class="petit" id="lieu-info">Météo fournie par <a href="https://open-meteo.com/">Open-Meteo</a>, ou <a href="https://api.met.no/">MET Norway</a> s’il ne répond pas. Ta position est arrondie à une dizaine de kilomètres et gardée sur cet appareil.</p></div></dialog>
+<p class="petit" id="lieu-info">Météo fournie par <a href="https://open-meteo.com/">Open-Meteo</a>, ou <a href="https://api.met.no/">MET Norway</a> s’il ne répond pas. Ta position, arrondie à une dizaine de kilomètres, ne leur sert qu’à donner le temps qu’il fait. L’appli la garde sur cet appareil.</p></div></dialog>
 
 <dialog id="fiche" aria-labelledby="fiche-t"><div class="haut"><h2 id="fiche-t"></h2><button type="button" data-ferme aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#croix"/></svg></button></div>
 <form class="corps" id="formulaire">
