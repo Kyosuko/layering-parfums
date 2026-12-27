@@ -43,18 +43,35 @@ Le poids d'un parfum, sur 10, est la moyenne de ses notes, de 2 (citron, menthe)
 
 Ce sont des repères, pas des mesures.
 
+## La météo
+
+Avec une ville ou une position, l'appli lit la météo du moment sur [Open-Meteo](https://open-meteo.com/) et note de 0 à 5 si chaque parfum, et le duo, vont avec la température ressentie.
+
+Chaque parfum a une température idéale : moitié d'après ses familles (agrume 28 °C, floral 20 °C, boisé 13 °C, ambré 7 °C…), moitié d'après son poids. Jusqu'à 3 °C d'écart, il a 5 sur 5. Au-delà, la note baisse, plus vite s'il fait trop chaud que s'il fait trop froid.
+
+Le score global compte 70 % de layering et 30 % de météo. Il reste dans la zone du moins bon des deux, donc il n'est vert que si les deux sont verts.
+
+La position est arrondie à une dizaine de kilomètres et reste sur l'appareil.
+
 ## Les notes des parfums ajoutés
 
 L'appli cherche les notes toute seule quand un parfum est ajouté, importé ou choisi pour un duo :
 
 1. dans `catalogue.txt`, une liste de classiques : une ligne par parfum, `nom|marque|concentration|familles|tête|cœur|fond` ;
 2. dans deux bases ouvertes, l'[API de Scento](https://www.scento.com/fr/developers/api-parfum) et le [10ML Fragrance Index](https://10ml.com/perfume-api), et garde la fiche la plus complète pour la bonne concentration ;
-3. à défaut, elle devine les familles d'après le nom et la marque, et affiche le verdict comme une estimation.
+3. dans [Perfume Picks](https://perfumepicks.app/), en dernier recours : ses fiches sont parfois fausses, l'appli les marque « à vérifier » ;
+4. à défaut, elle devine les familles d'après le nom et la marque, et affiche le verdict comme une estimation.
 
-Une fiche trouvée est gardée sur l'appareil. Un parfum introuvable est cherché de nouveau au bout de 30 jours. Fragrantica et Parfumo n'autorisent pas les lectures automatiques : on peut coller dans la fiche les notes copiées à la main sur leurs pages ou sur le site d'une marque.
+Une fiche trouvée est gardée sur l'appareil. Un parfum introuvable est cherché de nouveau au bout de 30 jours.
+
+### Fragrantica, Parfumo et les autres sites
+
+Fragrantica et Parfumo n'autorisent pas les lectures automatiques. L'appli ouvre donc la page du parfum, la personne fait une capture d'écran ou copie le texte, et l'appli lit les notes et les range sur ce parfum.
+
+La lecture des captures se fait sur l'appareil avec [Tesseract.js](https://github.com/naptha/tesseract.js) (dossier `lecture/`, environ 5 Mo, chargé seulement à la première capture). Aucune image n'est envoyée.
 
 ## Crédits
 
-Data: [10ML Fragrance Index](https://10ml.com/perfume-api). Notes : [Scento](https://www.scento.com/fr/developers/api-parfum).
+Data: [10ML Fragrance Index](https://10ml.com/perfume-api). Notes : [Scento](https://www.scento.com/fr/developers/api-parfum) et Perfume Picks (perfumepicks.app). Météo : [Open-Meteo](https://open-meteo.com/), CC BY 4.0. Lecture de texte : Tesseract.js et Tesseract, licence Apache 2.0 (`lecture/LICENSE-tesseract.txt`).
 
 Règles inspirées des guides de layering de [Scentbird](https://www.scentbird.com/blog/how-to-layer-fragrances/) et de [la parfumeuse Pia Long](https://www.aol.com/articles/layer-perfumes-create-own-signature-173427342.html). Police Ysabeau Office, licence SIL OFL 1.1 (`polices/OFL.txt`).
