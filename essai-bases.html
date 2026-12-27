@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="fr"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Essai des bases</title><meta name="viewport" content="width=device-width"><body style="font:14px/1.4 sans-serif;padding:12px"><h1>Essai des bases</h1><p>Page de test temporaire.</p><pre id="s" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+<script>
+const S=document.querySelector('#s'),dit=t=>{S.textContent+=t+'\n'};
+const lit=async x=>{const t=await x.text(),c=x.headers.get('content-type')||'';if(/event-stream/.test(c)){const d=t.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('');return d}return t};
+const post=(u,b,h={})=>fetch(u,{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream',...h},body:JSON.stringify({jsonrpc:'2.0',...b})});
+async function mcp(nom,u){dit('=== '+nom+' '+u);try{let x=await post(u,{id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'layering-parfums',version:'1'}}});const s=x.headers.get('mcp-session-id');dit('init '+x.status+' session '+s+' '+(await lit(x)).slice(0,300));const h=s?{'mcp-session-id':s}:{};
+ try{x=await post(u,{method:'notifications/initialized'},h);dit('notif '+x.status)}catch(e){dit('notif bloquée '+e.message)}
+ x=await post(u,{id:2,method:'tools/list',params:{}},h);const j=JSON.parse(await lit(x));dit('outils '+x.status+' '+j.result.tools.map(t=>t.name+' '+JSON.stringify(t.inputSchema.properties)).join('\n   ').slice(0,3500))}catch(e){dit('BLOQUÉ : '+e.message)}dit('')}
+(async()=>{for(const[n,u]of[['Perfume Picks','https://mcp.perfumepicks.app'],['Perfume Picks bis','https://jdkwlwyysgofljkobpmr.supabase.co/functions/v1/mcp'],['ScentVerdict','https://scentverdict.com/mcp'],['Parfica','https://parfica.com/mcp']])await mcp(n,u);
+for(const u of['https://parfumbible.com/api/v1/openapi.json','https://parfumbible.com/openapi.json','https://parfumbible.com/developers/']){try{const x=await fetch(u);dit('Parfum Bible '+u+' '+x.status+' '+(await x.text()).slice(0,300))}catch(e){dit('Parfum Bible BLOQUÉ '+u+' '+e.message)}}dit('FINI')})();
+</script></body></html>
