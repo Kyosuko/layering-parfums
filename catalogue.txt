@@ -1,0 +1,94 @@
+Terre d'Hermès|Hermès|EDT|boisé,agrume,épicé|orange,pamplemousse|poivre,géranium|vétiver,cèdre,patchouli,benjoin
+Bleu de Chanel|Chanel|EDP|boisé,agrume,ambré|pamplemousse,citron,menthe,bergamote|gingembre,noix de muscade,jasmin,iso e super|encens,cèdre,santal,ambre gris,patchouli
+Coco Mademoiselle|Chanel|EDP|floral,boisé,agrume|orange,bergamote,mandarine|rose,jasmin,mimosa,ylang-ylang|patchouli,musc blanc,vanille,vétiver,fève tonka
+Allure Homme Sport|Chanel|EDT|agrume,aromatique,boisé|orange,mandarine,notes marines,aldéhydes|poivre,néroli,cèdre|musc blanc,fève tonka,vanille,ambre,vétiver
+Sauvage|Dior|EDT|aromatique,épicé,ambré|bergamote,poivre|poivre de Sichuan,lavande,géranium|ambroxan,cèdre,labdanum
+Sauvage Elixir|Dior|Parfum|épicé,boisé,aromatique|cannelle,noix de muscade,cardamome,pamplemousse|lavande|réglisse,santal,ambre,patchouli,vétiver
+Dior Homme Intense|Dior|EDP|poudré,boisé,musqué|lavande|iris,ambrette,poire|vétiver,cèdre
+Fahrenheit|Dior|EDT|cuir,boisé,vert|lavande,mandarine,noix de muscade|feuille de violette,chèvrefeuille|cuir,vétiver,musc,ambre,fève tonka
+Eau Sauvage|Dior|EDT|agrume,aromatique,boisé|citron,bergamote,basilic,romarin|jasmin,lavande,coriandre,œillet|vétiver,mousse de chêne,musc,ambre
+Hypnotic Poison|Dior|EDT|gourmand,floral,musqué|noix de coco,prune,abricot|tubéreuse,jasmin,muguet,rose|vanille,amande,santal,musc
+J'adore|Dior|EDP|floral,fruité,musqué|poire,melon,magnolia,pêche,bergamote|jasmin,muguet,tubéreuse,freesia,rose|musc,vanille,cèdre,mûre
+La Nuit de L'Homme|Yves Saint Laurent|EDT|épicé,aromatique,boisé|cardamome|lavande,cèdre,bergamote|vétiver
+Y|Yves Saint Laurent|EDP|aromatique,boisé,fruité|pomme,gingembre,bergamote|sauge,baies de genièvre,géranium|bois ambré,fève tonka,cèdre,vétiver,oliban
+Libre|Yves Saint Laurent|EDP|floral,ambré,aromatique|lavande,mandarine,cassis,petitgrain|lavande,fleur d'oranger,jasmin|vanille,musc,cèdre,ambre gris
+Black Opium|Yves Saint Laurent|EDP|gourmand,floral,ambré|poire,poivre rose,fleur d'oranger|café,jasmin,amande amère,réglisse|vanille,patchouli,cèdre,bois de cachemire
+1 Million|Rabanne|EDT|épicé,ambré,cuir|pamplemousse,menthe,mandarine|rose,cannelle,épices|cuir,ambre,bois,patchouli
+Invictus|Rabanne|EDT|aquatique,boisé,aromatique|notes marines,pamplemousse,mandarine|laurier,jasmin|ambre gris,bois de gaïac,mousse de chêne,patchouli
+Le Male|Jean Paul Gaultier|EDT|aromatique,gourmand,épicé|lavande,menthe,cardamome,bergamote,armoise|cannelle,fleur d'oranger,cumin|vanille,fève tonka,ambre,santal,cèdre
+Le Male Elixir|Jean Paul Gaultier|Parfum|gourmand,aromatique,ambré|lavande,menthe|vanille,benjoin|miel,fève tonka,tabac
+Ultra Male|Jean Paul Gaultier|EDT|gourmand,fruité,aromatique|poire,lavande,menthe,bergamote,citron|cannelle,sauge sclarée|vanille,ambre,patchouli,cèdre
+Le Beau|Jean Paul Gaultier|EDT|gourmand,boisé|bergamote|noix de coco|fève tonka
+Scandal|Jean Paul Gaultier|EDP|gourmand,floral,boisé|orange sanguine|miel,gardénia,fleur d'oranger,jasmin|caramel,patchouli
+Acqua di Giò|Armani|EDT|aquatique,agrume,aromatique|bergamote,citron vert,néroli,notes marines|jasmin,romarin,freesia,pêche|musc blanc,cèdre,mousse de chêne,patchouli,ambre
+Acqua di Giò Profumo|Armani|Parfum|aquatique,encens,aromatique|notes marines,bergamote|romarin,sauge,géranium|encens,patchouli
+Armani Code|Armani|EDT|ambré,cuir,épicé|citron,bergamote|anis étoilé,bois de gaïac|cuir,tabac,fève tonka
+Stronger With You Intensely|Armani|EDP|gourmand,épicé,ambré|poivre rose,genièvre,violette|caramel,cannelle,lavande,sauge|vanille,fève tonka,ambre,daim
+Sì|Armani|EDP|fruité,floral,boisé|cassis|rose,freesia|vanille,patchouli,ambroxan,notes boisées
+My Way|Armani|EDP|floral,musqué,gourmand|fleur d'oranger,bergamote|tubéreuse,jasmin|musc blanc,vanille,cèdre
+Eros|Versace|EDT|aromatique,gourmand,vert|menthe,pomme,citron|fève tonka,ambroxan,géranium|vanille,cèdre,vétiver,mousse de chêne
+Dylan Blue|Versace|EDT|aromatique,boisé,agrume|bergamote,pamplemousse,feuille de figuier,notes marines|poivre noir,patchouli,violette,papyrus,ambroxan|encens,musc,fève tonka,safran
+Spicebomb Extreme|Viktor & Rolf|EDP|épicé,cuir,gourmand|poivre noir,pamplemousse|cannelle,safran,cumin|tabac,vanille
+Flowerbomb|Viktor & Rolf|EDP|floral,gourmand,boisé|bergamote,thé|jasmin,rose,freesia,orchidée|patchouli,musc,vanille
+Angel|Mugler|EDP|gourmand,boisé,fruité|barbe à papa,noix de coco,melon,bergamote|miel,prune,fruits rouges,jasmin|patchouli,chocolat,caramel,vanille,fève tonka
+Alien|Mugler|EDP|floral,ambré,boisé|jasmin|bois de cachemire|ambre
+La Vie est Belle|Lancôme|EDP|gourmand,floral,poudré|cassis,poire|iris,jasmin,fleur d'oranger|praliné,vanille,patchouli,fève tonka
+Good Girl|Carolina Herrera|EDP|floral,gourmand,boisé|amande,café,bergamote|tubéreuse,jasmin,fleur d'oranger|fève tonka,cacao,vanille,santal
+Bad Boy|Carolina Herrera|EDT|épicé,gourmand,boisé|poivre,bergamote,poivre rose|sauge,cèdre|fève tonka,cacao,bois ambré
+Luna Rossa Carbon|Prada|EDT|aromatique,épicé,ambré|bergamote,poivre|lavande|ambroxan,patchouli
+L'Homme|Prada|EDT|poudré,aromatique,floral|néroli,poivre noir,cardamome|iris,violette,géranium|patchouli,cèdre,ambre
+Uomo Intense|Valentino|EDP|poudré,gourmand,cuir|mandarine,sauge sclarée|iris,fève tonka|vanille,cuir
+Boss The Scent|Hugo Boss|EDT|épicé,cuir,fruité|gingembre,mandarine,bergamote|lavande,osmanthus|cuir,notes boisées
+Boss Bottled|Hugo Boss|EDT|boisé,fruité,épicé|pomme,prune,citron,bergamote|cannelle,œillet,géranium|vanille,santal,cèdre,vétiver
+L'Eau d'Issey Pour Homme|Issey Miyake|EDT|agrume,boisé,aquatique|yuzu,citron,mandarine,coriandre,verveine|lotus,noix de muscade,cannelle,safran|santal,cèdre,vétiver,ambre,tabac,musc
+The One for Men|Dolce & Gabbana|EDT|ambré,épicé,cuir|pamplemousse,coriandre,basilic|gingembre,cardamome,fleur d'oranger|ambre,tabac,cèdre
+Cool Water|Davidoff|EDT|aquatique,aromatique,boisé|notes marines,menthe,lavande,coriandre,romarin|santal,néroli,géranium,jasmin|musc,mousse de chêne,cèdre,tabac,ambre gris
+Explorer|Montblanc|EDP|boisé,agrume,cuir|bergamote,poivre rose,sauge sclarée|vétiver,cuir|ambroxan,akigalawood,patchouli,cacao
+Legend|Montblanc|EDT|aromatique,boisé,fruité|bergamote,lavande,ananas,verveine|mousse de chêne,géranium,pomme,rose|fève tonka,santal
+Encre Noire|Lalique|EDT|boisé,musqué|cyprès|vétiver|bois de cachemire,musc
+Bentley For Men Intense|Bentley|EDP|épicé,cuir,encens|poivre noir,laurier,bergamote|rhum,encens,cannelle,sauge sclarée|cuir,patchouli,benjoin,labdanum,cèdre
+Shalimar|Guerlain|EDP|ambré,gourmand,agrume|bergamote,citron,cèdre|iris,jasmin,rose,patchouli,vétiver|vanille,fève tonka,encens,cuir,opoponax
+Baccarat Rouge 540|Maison Francis Kurkdjian|EDP|ambré,boisé,floral|safran,jasmin|ambre gris,bois ambré|résine de sapin,cèdre
+Grand Soir|Maison Francis Kurkdjian|EDP|ambré,gourmand|labdanum|benjoin,lavande|fève tonka,vanille,ambre
+Oud Satin Mood|Maison Francis Kurkdjian|EDP|oud,floral,gourmand|violette|rose|oud,benjoin,vanille,ambre
+Aventus|Creed|EDP|fruité,boisé,musqué|ananas,bergamote,cassis,pomme|bouleau,patchouli,jasmin,rose|musc,mousse de chêne,ambre gris,vanille
+Green Irish Tweed|Creed|EDP|vert,boisé,poudré|verveine,iris|feuille de violette|santal,ambre gris
+Silver Mountain Water|Creed|EDP|vert,musqué,fruité|bergamote,mandarine|thé vert,cassis|musc,santal,petitgrain,galbanum
+Layton|Parfums de Marly|EDP|gourmand,épicé,boisé|pomme,lavande,bergamote,mandarine|géranium,violette,jasmin|vanille,cardamome,santal,poivre,patchouli,bois de gaïac
+Delina|Parfums de Marly|EDP|floral,fruité,musqué|litchi,rhubarbe,bergamote,noix de muscade|rose,pivoine,muguet,vanille|musc,cachemire,cèdre,vétiver,encens
+Herod|Parfums de Marly|EDP|cuir,gourmand,épicé|cannelle,poivre|tabac,osmanthus,encens,labdanum|vanille,iso e super,cèdre,vétiver,musc
+Naxos|Xerjoff|EDP|gourmand,cuir,aromatique|lavande,bergamote,citron|miel,cannelle,cachemire,jasmin|tabac,fève tonka,vanille
+Erba Pura|Xerjoff|EDP|fruité,musqué,ambré|orange,citron,bergamote|fruits|ambre,musc blanc,vanille
+Oud for Greatness|Initio|EDP|oud,épicé,musqué|safran,noix de muscade,lavande|oud|patchouli,musc
+Tobacco Vanille|Tom Ford|EDP|gourmand,cuir,épicé|tabac,épices|fève tonka,vanille,cacao|fruits secs,notes boisées
+Oud Wood|Tom Ford|EDP|oud,boisé,épicé|bois de rose,cardamome,poivre|oud,santal,vétiver|fève tonka,vanille,ambre
+Tuscan Leather|Tom Ford|EDP|cuir,fruité,ambré|framboise,safran,thym|encens,jasmin|cuir,daim,bois ambré
+Lost Cherry|Tom Ford|EDP|fruité,gourmand,ambré|cerise noire,amande amère|griotte,rose,jasmin|baume du Pérou,fève tonka,santal,vétiver,cèdre
+Black Orchid|Tom Ford|EDP|floral,gourmand,boisé|gardénia,cassis,ylang-ylang,jasmin,bergamote|orchidée,épices,lotus,notes fruitées|patchouli,chocolat,encens,ambre,vanille,vétiver,santal
+Santal 33|Le Labo|EDP|boisé,cuir,poudré|cardamome,violette|iris,papyrus,ambroxan|santal,cèdre,cuir
+Gypsy Water|Byredo|EDP|boisé,aromatique,gourmand|bergamote,citron,poivre,baies de genièvre|encens,pin,iris|ambre,vanille,santal
+Bal d'Afrique|Byredo|EDP|floral,boisé,fruité|bergamote,citron,néroli,cassis|violette,jasmin,cyclamen|ambre,musc,vétiver,cèdre
+By the Fireplace|Margiela|EDT|gourmand,boisé,épicé|clou de girofle,poivre rose,fleur d'oranger|châtaigne,bois de gaïac,genièvre|vanille,baume du Pérou,bois de cachemire
+Jazz Club|Margiela|EDT|cuir,gourmand,épicé|poivre rose,citron,néroli|rhum,vétiver,sauge sclarée|tabac,vanille,styrax
+Angels' Share|Kilian|EDP|gourmand,épicé,boisé|cognac|cannelle,fève tonka,chêne|praliné,vanille,santal
+Love Don't Be Shy|Kilian|EDP|gourmand,floral,ambré|néroli,bergamote,poivre rose,coriandre|fleur d'oranger,rose,jasmin,chèvrefeuille,iris|guimauve,vanille,caramel,musc,labdanum
+Hacivat|Nishane|Extrait|fruité,boisé,agrume|ananas,pamplemousse,bergamote|cèdre,patchouli,jasmin|mousse de chêne,notes boisées
+Ani|Nishane|Extrait|gourmand,épicé,boisé|gingembre,bergamote,poivre rose,notes vertes|cardamome,cassis,rose|vanille,benjoin,santal,cèdre,musc,patchouli,ambre gris
+Interlude Man|Amouage|EDP|encens,épicé,ambré|piment,bergamote|encens,opoponax,ambre,ciste|cuir,oud,patchouli,santal
+Reflection Man|Amouage|EDP|floral,boisé,aromatique|romarin,poivre rose,petitgrain|néroli,iris,jasmin,ylang-ylang|santal,cèdre,vétiver,patchouli
+Cedrat Boise|Mancera|EDP|agrume,boisé,cuir|citron,bergamote,cassis,épices|notes fruitées,jasmin,patchouli|cuir,cèdre,santal,mousse de chêne,vanille,musc blanc
+Red Tobacco|Mancera|EDP|cuir,épicé,ambré|cannelle,oud,encens,safran,poire,pomme|patchouli,jasmin|tabac,vanille,ambre,santal,bois de gaïac,vétiver,musc
+Arabians Tonka|Montale|EDP|gourmand,oud,floral|safran,bergamote|rose,oud|fève tonka,sucre,ambre,musc,mousse de chêne
+Intense Cafe|Montale|EDP|gourmand,floral,ambré|notes florales|café,rose|vanille,ambre,musc blanc
+Kalemat|Arabian Oud|EDP|ambré,fruité,boisé|myrtille,romarin,anis|bois de cachemire,notes florales|ambre,oud,musc,miel
+Amber Oud Gold Edition|Al Haramain|EDP|fruité,gourmand,musqué|bergamote,notes vertes|melon,ananas,ambre|vanille,musc,notes boisées
+L'Aventure|Al Haramain|EDP|agrume,boisé,musqué|citron,bergamote|jasmin,muguet,notes boisées|patchouli,musc,ambre
+Club de Nuit Intense Man|Armaf|EDT|fruité,boisé,agrume|citron,ananas,bergamote,cassis,pomme|rose,jasmin,bouleau|musc,ambre gris,patchouli,vanille
+Shaghaf Oud|Swiss Arabian|EDP|oud,gourmand,floral|safran|rose,oud|praliné,vanille
+Bois Impérial|Essential Parfums|EDP|boisé,aromatique,épicé|basilic thaï,pamplemousse,poivre timut|vétiver,georgywood,petalia|akigalawood,patchouli,ambrofix
+Bois Impérial|Essential Parfums|Extrait|boisé,cuir,ambré|poivre noir,poivre timut,rose|cèdre|labdanum,baume de sapin,cuir
+Divine Vanille|Essential Parfums|EDP|gourmand,boisé,épicé|cannelle,poivre noir,osmanthus|cèdre,encens,sauge sclarée|vanille,benjoin,fève tonka,patchouli
+Tam Dao|Diptyque|EDT|boisé,musqué,ambré|cyprès,rose|santal,cèdre|épices,ambre,musc blanc
+Philosykos|Diptyque|EDT|vert,boisé,gourmand|feuille de figuier|figue,notes vertes,noix de coco|figuier,cèdre
+Musc Ravageur|Frederic Malle|EDP|musqué,épicé,ambré|bergamote,mandarine,lavande|cannelle,clou de girofle|vanille,musc,santal,fève tonka,ambre,bois de gaïac
+Portrait of a Lady|Frederic Malle|EDP|floral,boisé,encens|framboise,cassis,clou de girofle,cannelle|rose|patchouli,encens,santal,musc,benjoin,ambre

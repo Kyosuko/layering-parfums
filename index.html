@@ -69,6 +69,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 .verdict{background:var(--table);transition:background-color .6s;margin-top:-52px;padding:78px 16px 8px}
 .verdict>*{max-width:560px;margin-inline:auto}
 #ordre{font-size:20px;line-height:1.300;margin-top:10px}
+#doute{margin-top:12px;padding:10px 14px;border:2px dashed var(--encre);border-radius:10px;line-height:1.300}
 #etapes{margin-top:22px;display:grid;gap:14px}
 #etapes li{display:grid;grid-template-columns:42px 1fr;gap:13px;align-items:start}
 #etapes i{font-style:normal;font-weight:700;font-size:20px;line-height:1;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--encre)}
@@ -105,8 +106,9 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 <div class="verdict">
 <h1 id="titre" aria-live="polite">Chargement de ta collection</h1>
 <p id="ordre"></p>
+<p id="doute" hidden></p>
 <ol id="etapes"></ol>
-<div class="actions" id="actions" hidden><button type="button" class="b plein" id="completer" hidden>Compléter la fiche</button><button type="button" class="b plein" id="garder">Garder ce duo</button><button type="button" class="b" id="surprise">Surprends-moi</button></div>
+<div class="actions" id="actions" hidden><button type="button" class="b plein" id="garder">Garder ce duo</button><button type="button" class="b" id="surprise">Surprends-moi</button><button type="button" class="b" id="completer" hidden>Préciser les notes</button></div>
 <div id="tests" hidden><span>Tu l’as porté&nbsp;?</span><button type="button" class="b" data-e="valide">Validé</button><button type="button" class="b" data-e="rate">Raté</button></div>
 </div>
 </div>
@@ -134,16 +136,16 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 <style>
 .duos{background:var(--mur);transition:background-color .6s}
 .duos ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 40px;margin-top:10px}
-.duos h3{font-size:19px;line-height:1.200;margin:22px 0 0;font-weight:600}
+#accords{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:34px 56px}#accords ul{display:block}#accords .b{margin-top:14px}#accords+#gardes{margin-top:44px}#gardes h2{font-size:clamp(24px,6vw,30px)}#accords h2{font-size:clamp(24px,6vw,30px)}
 .paire{display:grid;grid-template-columns:30px 1fr auto;gap:14px;align-items:center;width:100%;min-height:66px;padding:10px 0;border:0;border-bottom:1.500px solid color-mix(in oklab,var(--encre) 35%,transparent);background:none;text-align:start;line-height:1.220}
 .paire b{display:block;font-weight:700}
 .mini{position:relative;width:30px;height:32px;margin-top:8px;border-radius:7px;border:2px solid var(--encre);background:linear-gradient(var(--h) 44%,var(--f) 0)}
 .mini::before{content:"";position:absolute;left:7px;top:-9px;width:12px;height:7px;background:var(--encre)}
 .etat{display:flex;align-items:center;gap:5px;font-weight:600;white-space:nowrap}.etat .ico{width:20px;height:20px}
 </style>
-<section class="duos band" id="duos" hidden><h2>Tes duos</h2>
-<div id="gardes" hidden><h3>Gardés</h3><ul id="gardes-l"></ul></div>
-<div id="idees" hidden><h3>À essayer dans ta collection</h3><ul id="idees-l"></ul></div>
+<section class="duos band" id="duos" hidden>
+<div id="accords"></div>
+<div id="gardes" hidden><h2>Tes duos gardés</h2><ul id="gardes-l"></ul></div>
 </section>
 
 <style>
@@ -156,7 +158,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 .mouillette button{background:none;border:0;min-height:62px;padding:8px 0;outline-offset:-5px}
 .mouillette .qui{text-align:start;padding-left:80px;line-height:1.200}.mouillette b{display:block;font-size:19px;line-height:1.150;font-weight:700;overflow-wrap:anywhere}
 .mouillette .mod{display:grid;place-items:center}
-#vide,#info{margin-top:16px;max-width:56ch}
+#vide,#info,#suivi{margin-top:16px;max-width:56ch}#suivi{font-weight:700}#copier{margin-top:16px}
 .regles{background:var(--nuit);color:#fff3f8;padding-top:0}
 .regles summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .regles ul{display:grid;gap:9px;max-width:66ch;margin:8px 0 14px}.regles li{padding-left:18px;position:relative}.regles li::before{content:"";position:absolute;left:0;top:.560em;width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -166,13 +168,15 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;to
 <div class="entete"><h2 id="compte">Ma collection</h2><button type="button" class="b plein" id="ouvrir-ajout">Ajouter des parfums</button><button type="button" class="b" id="ouvrir-sync">Mettre à jour depuis Parfumo</button></div>
 <div class="outils" id="outils" hidden><input type="search" id="filtre" placeholder="Chercher" aria-label="Chercher dans ma collection" autocomplete="off"><select id="tri" aria-label="Trier la collection"><option value="w">Du lourd au léger</option><option value="nom">Par nom</option><option value="maison">Par marque</option></select></div>
 <p id="vide" hidden>Écris les noms, colle une liste, ou envoie une capture de ta collection Parfumo. L’appli retrouve les notes de chaque parfum.</p>
+<p id="suivi" role="status" hidden></p>
 <ul id="rayon"></ul>
 <p id="info" role="status" hidden></p>
+<button type="button" class="b" id="copier" hidden>Copier ma liste</button>
 </section>
 <section class="regles band">
 <details><summary>Comment l’appli décide</summary>
 <ul><li>Le plus lourd d’abord, le plus léger par-dessus.</li><li>Une note en commun relie deux parfums. Un contraste marche aussi&nbsp;: boisé et floral, sucré et sec, chaud et frais.</li><li>Deux parfums très intenses&nbsp;: un pschitt de chaque, à deux endroits différents.</li><li>À éviter&nbsp;: deux gourmands, deux fonds très lourds, aquatique avec poudré, vert avec très sucré.</li><li>Teste sur une mouillette avant de le mettre sur la peau.</li></ul>
-<p>Le poids, de 1 à 10, est une estimation tirée des notes et de la concentration. Tu peux le corriger dans la fiche du parfum. Règles inspirées des guides de <a href="https://www.scentbird.com/blog/how-to-layer-fragrances/">Scentbird</a> et de <a href="https://www.aol.com/articles/layer-perfumes-create-own-signature-173427342.html">la parfumeuse Pia Long</a>. Ton nez a le dernier mot.</p>
+<p>Le poids, de 1 à 10, est une estimation tirée des notes et de la concentration. Tu peux le corriger dans la fiche du parfum. Règles inspirées des guides de <a href="https://www.scentbird.com/blog/how-to-layer-fragrances/">Scentbird</a> et de <a href="https://www.aol.com/articles/layer-perfumes-create-own-signature-173427342.html">la parfumeuse Pia Long</a>. Ton nez a le dernier mot.</p><p>Quand les notes d’un parfum manquent, l’appli devine ses familles d’après son nom et sa marque, et le signale.</p>
 </details></section>
 </main>
 
@@ -193,12 +197,14 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(
 .fichier input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.fichier:focus-within{outline:3px solid currentColor;outline-offset:3px}
 .deux{display:grid;grid-template-columns:1fr 1fr;gap:12px}.coche{display:flex!important;align-items:center;gap:10px;min-height:44px}.coche input{width:24px;height:24px;accent-color:var(--encre);margin:0;flex:none}
 .corps input[type=range]{width:100%;height:36px;accent-color:var(--encre);margin:0}.corps input[type=color]{width:100%;height:48px;padding:4px;border:2px solid var(--encre);border-radius:10px;background:var(--champ)}
+.petit{font-size:15px;line-height:1.350}.petit a,#f-coller a{color:inherit}#f-coller summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}#f-coller p{margin-bottom:10px}
+#choix-l h3{font-size:19px;line-height:1.200;margin:18px 0 2px}#choix-l li:first-child h3{margin-top:0}#choix-l .ligne{grid-template-columns:26px 1fr}#choix-l small{display:block;font-size:15px;line-height:1.300;margin-top:2px}
 .suite{list-style:decimal;padding-left:22px;display:grid;gap:6px}.suite a{color:inherit}#csv-noms{display:grid;gap:4px}#csv-noms li{padding-left:16px;position:relative}#csv-noms li::before{content:"";position:absolute;left:0;top:.560em;width:7px;height:7px;border-radius:50%;background:currentColor}
 .rang{display:flex;flex-wrap:wrap;gap:10px}.rang .b{flex:1 1 auto}
 #mot{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:5;max-width:460px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 10px 10px 18px;min-height:56px;border-radius:12px;background:#fff;color:#2b0d20;border:2px solid #2b0d20;--encre:#2b0d20;--inverse:#fff}
 </style>
 <dialog id="choix" aria-labelledby="choix-t"><div class="haut"><h2 id="choix-t"></h2><button type="button" data-ferme aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#croix"/></svg></button></div>
-<div class="corps"><input type="search" id="choix-q" placeholder="Chercher" aria-label="Chercher un parfum" autocomplete="off"><ul id="choix-l"></ul></div></dialog>
+<div class="corps"><p id="choix-n"></p><input type="search" id="choix-q" placeholder="Chercher" aria-label="Chercher un parfum" autocomplete="off"><ul id="choix-l"></ul></div></dialog>
 
 <dialog id="ajout" aria-labelledby="ajout-t"><div class="haut"><h2 id="ajout-t">Ajouter des parfums</h2><button type="button" data-ferme aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#croix"/></svg></button></div>
 <div class="corps"><div id="saisie" class="corps" style="padding:0;overflow:visible">
@@ -208,6 +214,12 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(
 <button type="button" class="b" id="manuel">Remplir une fiche à la main</button></div>
 <p id="progres" role="status" hidden></p><button type="button" class="b" id="stop" hidden>Arrêter</button>
 <ul id="trouves"></ul><button type="button" class="b plein" id="valider" hidden></button></div></dialog>
+
+<dialog id="ref" aria-labelledby="ref-t"><div class="haut"><h2 id="ref-t">Ajouter un parfum</h2><button type="button" data-ferme aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#croix"/></svg></button></div>
+<div class="corps"><label for="ref-q">Nom du parfum, ou marque<input type="search" id="ref-q" placeholder="Khamrah" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
+<p id="ref-info" role="status">Écris au moins deux lettres&nbsp;: les propositions s’affichent ici, et la fiche se remplit quand tu en choisis une.</p><ul id="ref-l"></ul>
+<button type="button" class="b" id="ref-main">Créer la fiche moi-même</button>
+<p class="petit">Recherche fournie par l’API libre de <a href="https://www.scento.com/fr/developers/api-parfum">Scento</a>. Fragrantica et Parfumo n’autorisent pas les recherches depuis une autre appli.</p></div></dialog>
 
 <dialog id="sync" aria-labelledby="sync-t"><div class="haut"><h2 id="sync-t">Mettre à jour depuis Parfumo</h2><button type="button" data-ferme aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#croix"/></svg></button></div>
 <div class="corps"><p>Parfumo interdit les robots, l’appli ne peut donc pas lire ta page toute seule. Exporte ta liste&nbsp;: elle repère ce qui est nouveau.</p>
@@ -221,6 +233,10 @@ dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgb(
 <form class="corps" id="formulaire">
 <label for="f-nom">Nom<input id="f-nom" required maxlength="80" autocomplete="off"></label>
 <label for="f-maison">Marque<input id="f-maison" maxlength="60" autocomplete="off"></label>
+<button type="button" class="b" id="f-cherche">Retrouver les notes</button>
+<details id="f-coller"><summary>Coller les notes depuis Fragrantica ou Parfumo</summary><p>Ouvre sa fiche sur <a id="lien-fr" href="https://www.fragrantica.fr/">Fragrantica</a> ou <a id="lien-pa" href="https://www.parfumo.com/">Parfumo</a>, copie le passage qui donne les notes et colle-le ici. Les champs se remplissent tout seuls.</p>
+<textarea id="f-texte" rows="4" aria-label="Notes copiées" placeholder="Les notes de tête sont Bergamote et Rose ; les notes de cœur sont…"></textarea></details>
+<p id="f-etat" role="status" hidden></p>
 <div class="deux"><label for="f-conc">Concentration<select id="f-conc"></select></label><label for="f-jus">Couleur<input type="color" id="f-jus"></label></div>
 <label for="f-fam0">Famille principale<select id="f-fam0"></select></label>
 <div class="deux"><label for="f-fam1">Deuxième facette<select id="f-fam1"></select></label><label for="f-fam2">Troisième facette<select id="f-fam2"></select></label></div>
@@ -251,111 +267,166 @@ const FAMS=['agrume','aromatique','vert','aquatique','fruité','floral','poudré
 const AFF=[[1,2,2,2,1,2,0,1,2,1,1,2,0,0,1],[1,1,1,0,1,0,1,2,1,1,1,1,0,1],[1,1,1,2,0,0,2,0,-2,1,0,-1,0],[0,1,1,-2,-1,1,-1,-2,1,-2,-2,-1],[0,2,1,1,1,1,-1,1,1,0,0],[1,1,1,2,2,1,2,1,2,1],[0,0,2,1,1,2,1,0,1],[0,2,2,1,1,1,1,1],[1,2,2,2,1,1,2],[0,1,2,1,1,1],[-2,1,1,1,0],[1,1,1,1],[-1,-1,-1],[-1,0],[0]];
 const rang=f=>FAMS.indexOf(f),aff=(f,g)=>AFF[Math.min(rang(f),rang(g))][Math.abs(rang(f)-rang(g))];
 const CONC={'Eau de Cologne':.8,'Eau de toilette':.9,'Eau de parfum':1,'Eau de parfum intense':1.05,'Parfum':1.1,'Extrait':1.15,'Huile':1.15};
-// Poids de chaque note, 1 = s'envole vite, 5 = reste au fond. Les noms précis passent avant les génériques.
-const NOTES=`4 ambre gris,ambergris,ambrofix,ambroxan,ambrox
-3 fleur d oranger,orange blossom,neroli
-2 poivre,pepper,baie rose,baies rose
-3 bois de rose,rosewood
-2 feuille de violette,violet leaf
-1 citron vert,lime
-1 bergamot
-1 citron,lemon,cedrat,agrume,citrus
-1 pamplemousse,grapefruit
-1 mandarin,clementine,tangerine
-1 yuzu
-1 orange
-1 marin,aquati,ozon,sel,salt,algue,sea
-1 menthe,mint
-1 concombre,cucumber
-2 the,tea
-2 lavand,lavender
-2 basilic,basil
-2 romarin,rosemary
-2 sauge,sage
-2 genievre,juniper
-2 verveine,thym,armoise,estragon,herbe
-2 petitgrain
-2 galbanum
-2 gingembre,ginger
-2 cardamom
-2 muguet,lily of the valley
-2 freesia
-2 pivoine,peony
-2 pomme,apple
-2 poire,pear
-2 ananas,pineapple
-2 cassis,blackcurrant
-2 litchi,lychee
-3 cerise,griotte,cherry
-3 framboise,raspberry
-3 fraise,strawberry
-3 peche,abricot,peach,apricot
-3 prune,plum
-3 mangue,mango
-3 figue,figuier,fig
-4 tubereuse,tuberose
-4 ylang
-4 coco,coconut
-4 gardenia,frangipan
-4 fleurs blanche,white flower
-3 jasmin
-3 geranium
-3 iris,orris
-3 violet
-3 heliotrope
-3 magnolia,mimosa,osmanthus
-3 rose
-3 muscade,nutmeg
-4 cannelle,cinnamon
-4 girofle,clove
-4 safran,saffron
-4 davana
-4 santal,sandal
-3 cedre,cedar
-3 vetiver
-3 cypres,sapin,pin,fir
-4 akigalawood
-4 chene,oak
-4 gaiac,guaiac
-3 mousse,moss
-4 encens,incense,oliban,frankincense
-5 myrrhe,myrrh
-5 oud,agar
-5 cuir,cuire,leather,daim,suede
-5 patchouli
-5 vanill
-5 tonka,coumarin
-5 benjoin,benzoin
-5 labdanum,ciste,cistus
-5 ambre,amber
-5 tabac,tobacco
-5 cafe,coffee
-5 caramel,praline,toffee
-5 chocolat,cacao,cocoa
-5 rhum,rum,whisky,cognac
-5 styrax,opoponax,baume,balsam,resin
-5 castoreum,civette
-4 miel,honey
-4 amande,almond
-4 pistache,noisette
-3 musc,musqu,musk
-4 bois,boise,georgywood,iso e super,cashmere,cachemire,wood`.split('\n').map(l=>({p:+l[0],m:l.slice(2).split(',').map(x=>new RegExp('(^|[^a-z])'+x+(x.length<5?'s?($|[^a-z])':'')))}));
-const vues=new Map(),note=n=>{const s=norm(n);if(!vues.has(s)){const i=NOTES.findIndex(e=>e.m.some(r=>r.test(s)));vues.set(s,i<0?{p:3,c:s}:{p:NOTES[i].p,c:i})}return vues.get(s)};
-function poidsAuto(p){let s=0,t=0;for(const[k,w]of[['tete',.1],['coeur',.25],['fond',.65]]){const l=p[k];if(l.length){s+=w*l.reduce((x,n)=>x+note(n).p,0)/l.length;t+=w}}return borne(((t?s/t:3)*(CONC[p.conc]??1)-1.2)/3.6*10,1,10)}
+// Une ligne par note : poids (1 s'envole vite, 5 reste au fond), famille, noms français | noms anglais. Les noms précis passent avant les génériques.
+const NOTES=`4 ambré ambre gris,ambrofix,ambroxan,ambrox,cétalox|ambergris,ambroxide
+4 boisé bois ambré,bois ambrés|amberwood,ambery wood,ambery woods,amber wood
+3 floral fleur d'oranger|orange blossom,orange flower
+2 floral néroli|neroli
+2 floral muguet|lily of the valley,lily-of-the-valley
+2 épicé/poivre poivre rose,baies roses,baie rose|pink pepper,pink peppercorn,red pepper
+2 épicé/poivre poivre noir|black pepper
+2 épicé/poivre poivre|pepper,peppercorn
+3 boisé bois de rose|rosewood
+2 vert feuille de violette|violet leaf,violet leaves
+1 agrume citron vert|lime
+1 agrume bergamote|bergamot
+1 agrume citron,cédrat|lemon,citron,cedrat
+1 agrume agrumes,agrume,notes hespéridées|citrus,citruses,citrus fruits
+1 agrume pamplemousse|grapefruit
+1 agrume mandarine,clémentine|mandarin,mandarin orange,tangerine,clementine
+1 agrume yuzu,kumquat|yuzu,kumquat
+1 agrume orange sanguine|blood orange
+1 agrume orange|orange,sweet orange
+2 agrume petitgrain|petitgrain
+1 aquatique notes marines,notes aquatiques,marin,marine,algues,embruns,eau de mer|sea notes,marine notes,marine,aquatic,aquatic notes,watery notes,water notes,seaweed,ozonic,ozonic notes,sea water,seawater
+1 aquatique sel,sel marin,fleur de sel|salt,sea salt
+1 aromatique menthe|mint,peppermint,spearmint
+1 vert concombre|cucumber
+2 vert thé vert,thé noir,thé blanc,thé,maté|green tea,black tea,white tea,tea,mate
+2 aromatique lavande,lavandin|lavender,lavandin
+2 aromatique basilic|basil
+2 aromatique romarin|rosemary
+2 aromatique sauge,sauge sclarée|sage,clary sage
+2 aromatique genièvre,baies de genièvre|juniper,juniper berry,juniper berries
+2 aromatique verveine|verbena,lemon verbena
+2 aromatique thym,armoise,absinthe,estragon,laurier,eucalyptus,marjolaine|thyme,artemisia,mugwort,wormwood,tarragon,bay leaf,laurel,marjoram
+2 aromatique anis,anis étoilé,badiane|anise,star anise,aniseed,fennel
+3 gourmand réglisse|licorice,liquorice
+2 vert galbanum|galbanum
+3 vert figue,figuier,feuille de figuier|fig,fig leaf,fig tree
+2 vert notes vertes,herbe,herbe coupée,foin,bambou,lierre|green notes,grass,hay,bamboo,ivy,green leaves
+2 épicé gingembre|ginger
+2 épicé cardamome|cardamom
+2 épicé coriandre|coriander
+3 épicé noix de muscade,muscade|nutmeg,mace
+4 épicé cannelle|cinnamon
+4 épicé clou de girofle,girofle|clove,cloves
+4 épicé safran|saffron
+3 épicé épices,notes épicées,cumin,piment|spices,spicy notes,cumin,chili,pimento
+3 floral jasmin|jasmine,jasmin
+4 floral tubéreuse|tuberose
+4 floral ylang-ylang,ylang|ylang-ylang,ylang ylang,ylang
+4 floral gardénia|gardenia
+4 floral frangipanier,fleur de tiaré,tiaré,monoï|frangipani,tiare,tiare flower,plumeria,monoi
+4 floral fleurs blanches|white flowers,white floral,white floral notes
+3 floral géranium|geranium,pelargonium
+2 floral freesia|freesia
+2 floral pivoine|peony
+2 floral lotus,nénuphar,cyclamen|lotus,water lily,cyclamen
+3 floral magnolia|magnolia
+3 floral osmanthus|osmanthus
+3 floral orchidée|orchid
+3 floral lys,lis|lily
+3 floral œillet|carnation
+3 floral chèvrefeuille|honeysuckle
+3 poudré iris,orris|iris,orris,orris root
+3 poudré violette|violet
+3 poudré héliotrope|heliotrope
+3 poudré mimosa|mimosa
+3 poudré notes poudrées,poudre,aldéhydes|powdery notes,powder,aldehydes
+3 floral/rose rose|rose
+3 floral notes florales,fleurs,petalia|floral notes,flowers,flower petals,petalia
+2 fruité pomme|apple
+2 fruité poire|pear
+2 fruité ananas|pineapple
+2 fruité cassis|black currant,blackcurrant,cassis
+2 fruité litchi|lychee,litchi
+2 fruité melon,pastèque,rhubarbe|melon,watermelon,rhubarb
+3 fruité cerise noire,cerise,griotte|black cherry,sour cherry,cherry
+3 fruité framboise|raspberry
+3 fruité fraise|strawberry
+3 fruité fruits rouges,mûre,myrtille,baies|red fruits,red berries,berries,blackberry,blueberry,forest fruits
+3 fruité pêche|peach
+3 fruité abricot|apricot
+3 fruité prune|plum
+3 fruité mangue|mango
+3 fruité grenade|pomegranate
+3 fruité fruit de la passion,maracuja|passion fruit,passionfruit
+3 fruité notes fruitées,fruits tropicaux,fruits secs,raisin,fruits|fruity notes,tropical fruits,dried fruits,grape,fruits
+4 gourmand dattes,datte|dates,date
+4 gourmand noix de coco,lait de coco,coco|coconut,coconut milk
+4 gourmand amande,amande amère|almond,bitter almond,almond milk
+4 gourmand pistache|pistachio
+4 gourmand noisette,châtaigne,marron,noix|hazelnut,chestnut,walnut
+4 gourmand lait,notes lactées|milk,milky notes,lactonic notes,cream
+4 gourmand miel|honey
+5 gourmand caramel|caramel,toffee,butterscotch,dulce de leche
+5 gourmand praliné,praline|praline
+5 gourmand chocolat|chocolate,dark chocolate
+5 gourmand cacao|cacao,cocoa
+5 gourmand café|coffee,espresso
+5 gourmand sucre,barbe à papa,guimauve|sugar,brown sugar,cotton candy,marshmallow
+5 gourmand fève tonka,tonka,coumarine|tonka bean,tonka,coumarin
+5 gourmand vanille|vanilla,vanilla bean,bourbon vanilla
+5 gourmand rhum,cognac,whisky|rum,rum absolute,cognac,whiskey,whisky,bourbon
+4 ambré davana|davana
+5 ambré benjoin|benzoin
+5 ambré labdanum,ciste|labdanum,cistus,rockrose
+5 ambré styrax,opoponax|styrax,opoponax
+5 ambré baumes,baume,baume du pérou,baume de tolu,résines,résine|balsam,peru balsam,tolu balsam,balsamic notes,resins,resin
+5 encens myrrhe|myrrh
+4 encens encens,oliban|incense,olibanum,frankincense
+5 oud oud,bois d'agar,bois de oud|oud,agarwood,aoud,oudh
+5 cuir cuir,cuiré|leather
+5 cuir daim|suede
+5 cuir tabac|tobacco,tobacco leaf
+5 cuir bouleau,goudron de bouleau|birch,birch tar
+5 cuir castoréum,civette,notes animales|castoreum,civet,animalic notes
+5 ambré ambre,ambré|amber,white amber
+5 boisé patchouli|patchouli
+4 boisé santal,bois de santal|sandalwood
+3 boisé cèdre|cedar,cedarwood,cedar wood
+3 boisé vétiver|vetiver
+3 boisé mousse de chêne,mousse|oakmoss,oak moss,moss,tree moss
+4 boisé bois de chêne,chêne|oak,oakwood,oak wood
+3 boisé sapin,pin,cyprès,baume de sapin|fir,pine,cypress,fir balsam,fir resin,spruce
+4 boisé akigalawood|akigalawood
+4 boisé bois de gaïac,gaïac|guaiac wood,guaiacwood,guaiac,gaiac wood
+4 boisé cashmeran,bois de cachemire,cachemire|cashmeran,cashmere wood,cashmere
+4 boisé iso e super,georgywood|iso e super,georgywood
+3 musqué ambrette|ambrette,musk mallow
+3 musqué coton,linge propre|cotton,clean linen,linen
+3 musqué/musc musc blanc,muscs blancs|white musk,white musks
+3 musqué/musc musc,muscs,notes musquées|musk,musks,musky notes
+4 boisé notes boisées,bois précieux,bois flotté,bois,papyrus|woody notes,precious woods,dry woods,driftwood,woods,wood,papyrus`.split('\n').map(l=>{const[,p,f,g,r]=l.match(/^(\d) ([^ /]+)(?:\/(\S+))? (.+)$/),[a,b]=r.split('|').map(x=>x.split(','));return{p:+p,f,g,fr:a[0],noms:[...a,...b],rx:[...a,...b].map(n=>new RegExp('(^|[^a-z])'+norm(n).replace(/-/g,'[- ]')+'(s|es|x)?($|[^a-z])'))}});
+const vues=new Map(),note=n=>{const s=norm(n);if(!vues.has(s)){const i=NOTES.findIndex(e=>e.rx.some(r=>r.test(s))),e=NOTES[i];vues.set(s,e?{p:e.p,c:e.g||i,f:e.f,fr:e.fr}:{p:3,c:s,f:'',fr:''})}return vues.get(s)};
+const enFr=n=>note(n).fr||String(n).trim().toLowerCase();
+const RANGS=[1,.45,.2],uniq=L=>[...new Set(L.filter(Boolean))];
+// Sans notes, le poids vient de la famille
+const PFAM={agrume:3,aromatique:4.5,vert:4,aquatique:3,'fruité':5,floral:5.5,'poudré':5.5,'épicé':7,'boisé':6.5,'ambré':8,gourmand:8.5,'musqué':5,cuir:8.5,oud:9,encens:7.5};
+function poidsAuto(p){const c=CONC[p.conc]??1;let s=0,t=0;for(const[k,w]of[['tete',.1],['coeur',.25],['fond',.65]]){const l=p[k];if(l.length){s+=w*l.reduce((x,n)=>x+note(n).p,0)/l.length;t+=w}}
+ const parNotes=t?borne((s/t*c-1.2)/3.6*10,1,10):0,n=p.tete.length+p.coeur.length+p.fond.length,sur=t?Math.min(1,n/8)*(p.fond.length?1:.6):0;s=t=0;p.fam.forEach((f,i)=>{s+=PFAM[f]*RANGS[i];t+=RANGS[i]});return borne(sur*parNotes+(1-sur)*(t?s/t:5)*c,1,10)}
+// Familles tirées des notes : le cœur et le fond comptent plus que la tête
+function famNotes(p){const S={};for(const[k,w]of[['tete',.5],['coeur',1],['fond',1.1]]){const L=(p[k]||[]).map(n=>note(n).f).filter(Boolean);for(const f of L)S[f]=(S[f]||0)+w/L.length}return Object.entries(S).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,3)}
+// Familles devinées d'après le nom ou la marque, en attendant les vraies notes
+const INDICES=[[/\b(oud|oudh|aoud|agar\w*)\b/,'oud boisé'],[/vanill|caramel|pralin|choco|cacao|\bcafe\b|coffee|qahwa|honey|\bmiel|sugar|sucre|candy|cookie|marshm|dulce|sweet|gourmand|biscuit/,'gourmand ambré'],[/tobac|tabac/,'cuir gourmand'],[/\bcuir|leather|\bdaim\b|suede/,'cuir boisé'],[/encens|incense|bakh?oor|bukh?oor|oliban|myrrh/,'encens ambré'],[/\bamb(er|re|ar)\b|anbar/,'ambré boisé'],[/\bmus[ck]s?\b|\bmisk\b|musq/,'musqué floral'],[/\broses?\b|\bward\b|\btaif\b/,'floral musqué'],[/\biris\b|violet|poudr|powder|heliotrop/,'poudré floral'],[/jasmi|tuber|nerol|fleur|flower|flora|bloom|blossom|\blys\b|\blily|orchid|magnolia|gardenia|pivoine|peony|ylang/,'floral'],[/safran|saffron|epice|spic[ey]|poivre|pepper|cannelle|cinnamon|cardam/,'épicé ambré'],[/santal|sandal|\bbois\b|wood|cedre|cedar|vetiver|patchoul|cypres/,'boisé'],[/citron|lemon|limon|bergam|orange|mandar|pampl|grapefruit|\blime\b|agrume|citrus|cologne|colonia|kolonya|verveine|verbena|yuzu/,'agrume aromatique'],[/\bac?qua\b|marine|ocean|\bsea\b|\bmer\b|water|\bsel\b|salt|\bwaves?\b/,'aquatique aromatique'],[/\btea\b|\bvert\b|green|herbe|\bfig|matcha|bambo/,'vert aromatique'],[/peach|peche|apple|pomme|cherry|cerise|fruit|berry|litchi|lychee|mang(o|ue)|ananas|\bcoco|poire|\bpear|fraise|framb/,'fruité floral'],[/fresh|fraich|sport|\bbleu|\bblue\b|azur|cool|\bice\b|lavand/,'aromatique agrume'],[/intense|elixir|absolu|nuit|night|\bnoir|black|extreme/,'ambré boisé'],[/\b(homme|man|men|him|uomo|hombre)\b/,'aromatique boisé'],[/\b(femme|woman|women|her|elle|donna|lady|girl|miss|mademoiselle)\b/,'floral fruité']];
+const ORIENT=/arabian oud|ajmal|haramain|qurashi|swiss arabian|lattafa|rasasi|afnan|armaf|zaafaran|nabeel|surrati|khadlaj|alhambra|fragrance world|paris corner|gulf orchid|maghribi|amouage|hind al oud|widian|deraah|junaid|asghar|arabiyat|anfas|dubai/;
+function deviner(p){const n=norm(p.nom+' '+(/arabian oud|hind al oud/.test(norm(p.maison))?'':p.maison)),L=INDICES.filter(([x])=>x.test(n)).flatMap(x=>x[1].split(' '));if(ORIENT.test(norm(p.maison)))L.push('ambré','boisé','musqué');return uniq(L).slice(0,3)}
+const TEINTE={agrume:'#e8c33c',aromatique:'#7d9f8a',vert:'#7fa65c',aquatique:'#7db3cf','fruité':'#d9617c',floral:'#e392a8','poudré':'#c3a3c8','épicé':'#b85a2e','boisé':'#8b6040','ambré':'#c9822f',gourmand:'#7d4524','musqué':'#cdb6c0',cuir:'#4f2d22',oud:'#43291a',encens:'#6f5b68'};
+function teinte(fam,nom){const k=([...String(nom)].reduce((s,c)=>s*31+c.codePointAt(0)>>>0,7)%5-2)*.08;return'#'+[1,3,5].map(i=>{const v=parseInt((TEINTE[fam[0]]||'#b08d6a').slice(i,i+2),16);return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0')}).join('')}
 const mots=v=>(Array.isArray(v)?v:[]).map(x=>String(x).trim()).filter(Boolean).slice(0,12);
-function propre(id,d){const p={id,nom:String(d.nom||'Sans nom'),maison:String(d.maison||''),conc:d.conc in CONC?d.conc:'Eau de parfum',fam:[...new Set(mots(d.fam))].filter(f=>FAMS.includes(f)).slice(0,3),tete:mots(d.tete),coeur:mots(d.coeur),fond:mots(d.fond),jus:/^#[0-9a-f]{6}$/i.test(d.jus)?d.jus:'#d9b36c',poids:typeof d.poids==='number'?borne(d.poids,1,10):null,src:/^https:\/\//.test(d.src)?d.src:''};
- p.w=p.poids??poidsAuto(p);p.c=new Map([...p.tete,...p.coeur,...p.fond].map(n=>[note(n).c,n]));p.vide=!p.fam.length&&!p.c.size;p.aff=p.nom;return p}
+function propre(id,d){const p={id,nom:String(d.nom||'Sans nom'),maison:String(d.maison||''),conc:d.conc in CONC?d.conc:'Eau de parfum',fam:[...new Set(mots(d.fam))].filter(f=>FAMS.includes(f)).slice(0,3),tete:mots(d.tete),coeur:mots(d.coeur),fond:mots(d.fond),jus:/^#[0-9a-f]{6}$/i.test(d.jus)?d.jus:'#d9b36c',poids:typeof d.poids==='number'?borne(d.poids,1,10):null,src:/^https:\/\//.test(d.src)?d.src:'',cherche:String(d.cherche||''),est:''};
+ const nu=!p.tete.length&&!p.coeur.length&&!p.fond.length;if(!p.fam.length){if(nu){p.fam=deviner(p);p.est=p.fam.length?'nom':'rien';p.jus=teinte(p.fam,p.nom)}else p.fam=famNotes(p)}
+ p.w=p.poids??poidsAuto(p);p.c=new Map([...p.tete,...p.coeur,...p.fond].map(n=>[note(n).c,n]));p.aff=p.nom;return p}
 // « rose bulgare » et « rose centifolia » donnent « rose »
 const racineNote=(a,b)=>{const x=a.split(' '),y=b.split(' '),m=[];for(let i=0;i<x.length&&norm(x[i])===norm(y[i]||'');i++)m.push(x[i]);return m.join('').length>2?m.join(' '):a.length<=b.length?a:b};
-const RANGS=[1,.45,.2];
 function accord(p,q){let s=0,t=0,plus=null,moins=null;
- if(p.vide||q.vide)return{n:-1,sc:0,bas:p,haut:q,com:[],lourds:false,nb:0,total:0,ecart:0,ailleurs:false};
  p.fam.forEach((f,i)=>q.fam.forEach((g,j)=>{const w=RANGS[i]*RANGS[j],m=aff(f,g),v=m*w;s+=v;t+=w;if(m>0&&(!plus||v>plus.v))plus={v,f,g};if(m<0&&(!moins||v<moins.v))moins={v,f,g}}));
- const com=[...p.c].filter(([k])=>q.c.has(k)).map(([k,l])=>racineNote(l,q.c.get(k)));
+ const com=[...p.c].filter(([k,l])=>q.c.has(k)&&note(l).p>1).sort((a,b)=>note(b[1]).p-note(a[1]).p).map(([k,l])=>racineNote(l,q.c.get(k)));
  const ecart=p.w-q.w,lourds=p.w>=7.5&&q.w>=7.5,nb=new Set([...p.c.keys(),...q.c.keys()]).size,total=p.w+q.w;
  const sc=48+20*(t?s/t:.5)+Math.min(14,5*com.length)+(Math.abs(ecart)>=1.5?6:0)-Math.max(0,(total-14.5)*6)-(nb>=18?6:0);
  let n=sc>=68?2:sc>=50?1:0;if(lourds)n=Math.min(n,1);
- return{n,sc:lourds?Math.min(sc,67):sc,bas:ecart>=0?p:q,haut:ecart>=0?q:p,com,plus,moins,lourds,nb,total,ecart:Math.abs(ecart),ailleurs:lourds||n===0}}
+ const est=[p,q].filter(x=>x.est),val=lourds?Math.min(sc,67):sc;return{n,sc:val,tri:val-6*est.length,est,bas:ecart>=0?p:q,haut:ecart>=0?q:p,com,plus,moins,lourds,nb,total,ecart:Math.abs(ecart),ailleurs:lourds||n===0}}
 const MOTS={'agrume+floral':'L’agrume fait briller le floral.','agrume+boisé':'L’agrume allège le boisé.','agrume+gourmand':'L’agrume réveille le gourmand.','agrume+musqué':'Agrume et musc : un effet propre et lumineux.','aromatique+boisé':'Les herbes aromatiques prolongent le boisé.','aromatique+gourmand':'L’aromatique calme le sucre du gourmand.','fruité+floral':'Le fruité rend le floral plus gai.','floral+boisé':'Le boisé donne du corps au floral.','floral+ambré':'L’ambré réchauffe le floral.','floral+gourmand':'Le floral aère le gourmand.','floral+musqué':'Le musc arrondit le floral.','floral+oud':'Floral et oud, un classique de la parfumerie orientale.','poudré+musqué':'Le musc prolonge le poudré.','épicé+boisé':'Les épices donnent du relief au boisé.','épicé+ambré':'Les épices réveillent l’ambré.','boisé+ambré':'Boisé et ambré se fondent l’un dans l’autre.','boisé+gourmand':'Le boisé assèche le sucre du gourmand.','boisé+musqué':'Le musc adoucit le boisé.','boisé+encens':'L’encens prolonge le boisé.','ambré+gourmand':'Ambré et gourmand : chaud et enveloppant.','ambré+musqué':'Le musc allège l’ambré.',
 'vert+gourmand':'Le vert tranche trop avec le sucré.','aquatique+poudré':'L’aquatique et le poudré se brouillent.','aquatique+gourmand':'Le frais aquatique tombe à plat sous le sucre.','fruité+gourmand':'Fruité et gourmand : ça peut devenir sirupeux.','gourmand+gourmand':'Deux gourmands ensemble : trop de sucre.','cuir+oud':'Cuir et oud : deux fonds lourds qui se battent.','oud+oud':'Deux ouds : l’un écrase l’autre.'};
 const phrase=({f,g},ok)=>{const[x,y]=rang(f)<=rang(g)?[f,g]:[g,f];return MOTS[x+'+'+y]??(x===y?(ok?`Même famille (${x}) : ça se fond facilement.`:`Même famille (${x}) : ça fait double emploi.`):ok?`${cap(x)} et ${y} vont bien ensemble.`:`${cap(x)} et ${y} se marient mal.`)};
@@ -369,7 +440,7 @@ function raisons(r){const L=[];
  return L.slice(0,4)}
 function gestes(r){const[x,y]=r.n<2?[1,1]:r.bas.w>=7.5?[1,2]:[2,1];
  return[{j:r.bas.jus,t:`${r.bas.aff}, ${pluriel(x,'pschitt')}`,s:'Sur le torse ou le cou. Il sert de base.'},{t:'Laisse sécher',s:'Sans frotter, le temps que l’alcool s’évapore.'},{j:r.haut.jus,t:`${r.haut.aff}, ${pluriel(y,'pschitt')}`,s:r.ailleurs?'À un autre endroit, par exemple les poignets.':'Par-dessus, au même endroit.'},{t:'Attends 5 à 10 minutes',s:'Avant de décider d’en remettre.'}]}
-const niv=n=>['Notes à compléter','Plutôt non','À petite dose','Oui'][n+1],goutte=n=>'g'+Math.max(n,0),TITRE=['Plutôt non','Oui, à petite dose','Oui, ça marche'];
+const niv=n=>['Plutôt non','À petite dose','Oui'][n],goutte=n=>'g'+n,TITRE=['Plutôt non','Oui, à petite dose','Oui, ça marche'];
 const lourdeur=w=>w>=7.5?'lourd':w>=6?'assez lourd':w>=4.5?'moyen':'léger';
 const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const surJus=h=>{const l=lum(h)+.05;return 1.05/l>=l/.0605?'#fff':'#2b0d20'};
@@ -385,16 +456,16 @@ function recoller(){brut.parfums=Object.fromEntries(Object.entries({...socle,...
 async function poser(col,id,d){if(SITE){if(col==='parfums'){modifs[id]=d;recoller()}else brut[col][id]=d;maj();return}const x=await baseP;if(x)await essai(()=>x.collection(col).doc(id).set(d));else{brut[col][id]=d;maj()}}
 async function oter(col,id){if(SITE){if(col==='parfums'){if(socle[id])modifs[id]=null;else delete modifs[id];recoller()}else delete brut[col][id];maj();return}const x=await baseP;if(x)await essai(()=>x.collection(col).doc(id).delete());else{delete brut[col][id];maj()}}
 const panne=e=>e?.code==='quota_exceeded'?'Pas enregistré : la mémoire de l’appli est pleine.':e?.code==='invalid_argument'?'Pas enregistré : seul le propriétaire peut modifier cette collection.':'Pas enregistré. Vérifie ta connexion et réessaie.';
-let toutes=null;
+let toutes=null;const parAccord=(x,y)=>y.n-x.n||y.tri-x.tri,partenaires=p=>etat.parfums.filter(x=>x!==p).map(x=>({x,r:accord(p,x)})).sort((u,v)=>parAccord(u.r,v.r));
 function charger(){toutes=null;etat.parfums=Object.entries(brut.parfums).map(([i,d])=>propre(i,d));
  const g={};for(const p of etat.parfums)(g[cleNom(p.nom)]??=[]).push(p);for(const L of Object.values(g))for(const p of L)p.aff=L.some(x=>x!==p&&x.conc!==p.conc&&memeMaison(x.maison,p.maison))?`${p.nom} ${p.conc}`:p.nom}
 function maj(){charger();if(SITE)noter('layering.site',{modifs,duos:brut.duos});else noter(base?'layering.copie':'layering.local',brut);rendre()}
-const paires=()=>{if(toutes)return toutes;const L=[],P=etat.parfums;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)L.push(accord(P[i],P[j]));return toutes=L.sort((x,y)=>y.n-x.n||y.sc-x.sc)};
+const paires=()=>{if(toutes)return toutes;const L=[],P=etat.parfums;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)L.push(accord(P[i],P[j]));return toutes=L.sort(parAccord)};
 async function brancher(){
  if(SITE){let quand='';try{const x=await fetch('collection.json',{cache:'no-cache'});if(x.ok){const j=await x.json();socle=j.parfums||{};quand=j.maj||''}}catch{}
   const l=lire('layering.site')||{};modifs=l.modifs||{};brut.duos=l.duos||{};
   const publies=Object.values(socle);for(const[i,d]of Object.entries(modifs))if(d&&!socle[i]&&publies.some(x=>meme(x,d)&&x.conc===d.conc))delete modifs[i]; // ajouté ici puis publié : on garde la version publiée
-  recoller();etat.pret=true;info((quand?`Collection à jour au ${new Date(quand+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}. `:'')+'Tes ajouts et tes duos restent sur cet appareil.');maj();return}
+  recoller();etat.pret=true;info((quand?`Collection à jour au ${new Date(quand+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}. `:'')+'Tes ajouts et tes duos restent sur cet appareil.');maj();completerNotes();return}
  const copie=lire('layering.copie');if(copie?.parfums){brut.parfums=copie.parfums;brut.duos=copie.duos||{};charger();rendre()}
  const min=setTimeout(()=>{if(!etat.pret){info('La collection met du temps à arriver. Elle s’affichera dès que la connexion revient.');if(!etat.parfums.length)$('#titre').textContent='Connexion lente'}},10000);
  base=await baseP;
@@ -410,7 +481,7 @@ function rendre(){
  rendreDuo();rendreDuos();rendreRayon()}
 function rendreDuo(){
  const p=par(etat.a),q=par(etat.b),ok=!!(p&&q),n=etat.parfums.length;
- for(const s of['#actions','#pourquoi'])$(s).hidden=!ok;$('#jus-haut').hidden=$('#jus-bas').hidden=!ok;$('#liquides').style.opacity=ok?1:.35;
+ for(const s of['#actions','#pourquoi'])$(s).hidden=!ok;if(!ok)$('#doute').hidden=true;$('#jus-haut').hidden=$('#jus-bas').hidden=!ok;$('#liquides').style.opacity=ok?1:.35;
  if(!ok){$('#tests').hidden=true;$('#etapes').replaceChildren();if(etat.pret||n){$('#titre').textContent=n?'Encore un parfum':'Ajoute tes parfums';$('#ordre').textContent=n?`${etat.parfums[0].nom} attend son partenaire. Ajoute-en un deuxième pour voir s’ils vont ensemble.`:'Il en faut deux pour commencer. Tu peux écrire les noms ou envoyer une capture de Parfumo.'}return}
  const r=accord(p,q),{bas,haut}=r,d=brut.duos[cle(p.id,q.id)];
  const R=racine.style;R.setProperty('--a',haut.jus);R.setProperty('--b',bas.jus);R.setProperty('--m',r.n===2?haut.jus:r.n===1?`color-mix(in oklab,${haut.jus} 38%,${bas.jus})`:bas.jus);
@@ -418,20 +489,21 @@ function rendreDuo(){
  $('#titre').textContent=d?.etat==='valide'?'Oui, tu l’as validé':d?.etat==='rate'?'Non, déjà raté':TITRE[r.n];
  $('#ordre').textContent=typo(r.n===0?`Si tu tentes quand même : ${bas.aff} d’abord, puis ${haut.aff} à un autre endroit.`:`Commence par ${bas.aff}, puis ${haut.aff} ${r.ailleurs?'à un autre endroit':'par-dessus'}.`);
  $('#etapes').replaceChildren(...gestes(r).map((g,i)=>el('li',{},el('i',{css:g.j?{background:g.j,color:surJus(g.j)}:{}},String(i+1)),el('div',{},el('b',{},g.t),el('p',{},g.s)))));
- for(const s of['#etapes','#garder'])$(s).hidden=r.n<0;if(r.n<0){const x=bas.vide?bas:haut;$('#titre').textContent='Il manque des notes';$('#ordre').textContent=typo(`Complète la fiche de ${x.aff} pour savoir s’il va avec ${(x===bas?haut:bas).aff}.`);$('#pourquoi').hidden=true;$('#completer').onclick=()=>ouvrirFiche(x.id)}$('#completer').hidden=r.n>=0;
+ const e=r.est;$('#doute').hidden=!e.length;$('#completer').hidden=!e.length;if(e.length){$('#doute').textContent=typo(`Verdict à confirmer : ${e.length>1?'les notes de ces deux parfums sont estimées':`les notes de ${e[0].aff} sont estimées`} d’après ${e.length>1?'leur':'son'} nom.`);$('#completer').textContent=e.length>1?`Préciser ${e[0].aff}`:'Préciser les notes';$('#completer').onclick=()=>ouvrirFiche(e[0].id)}
  $('#garder').textContent=d?'Retirer des duos gardés':'Garder ce duo';$('#garder').classList.toggle('plein',!d);$('#surprise').hidden=n<3;
- $('#tests').hidden=!d||r.n<0;for(const b of document.querySelectorAll('#tests button'))b.setAttribute('aria-pressed',String(d?.etat===b.dataset.e));
+ $('#tests').hidden=!d;for(const b of document.querySelectorAll('#tests button'))b.setAttribute('aria-pressed',String(d?.etat===b.dataset.e));
  $('#poids').replaceChildren(...[bas,haut].map(x=>el('div',{css:{'--j':x.jus,'--l':x.w*10+'%'}},el('b',{},x.aff),el('span',{},fr(x.w)),el('i'))));
  $('#raisons').replaceChildren(...raisons(r).map(([g,t])=>el('li',{},ico(g),el('span',{},t))));
  const m=r.total/2;$('#moment').textContent=m>=7?'Plutôt le soir ou par temps froid.':m<=4.8?'Plutôt en journée ou par temps chaud.':'De jour comme de soir.';
  const k=cle(p.id,q.id);if(k!==dernier){dernier=k;rendreAvis(avis.get(k));const f=$('#flacon');f.classList.remove('verse');void f.offsetWidth;f.classList.add('verse')}}
-const ligneDuo=(r,t,g)=>el('li',{},el('button',{type:'button',cls:'paire',onclick:()=>choisir(r.bas.id,r.haut.id,true)},el('span',{cls:'mini',css:{'--h':r.haut.jus,'--f':r.bas.jus}}),el('span',{},el('b',{},r.bas.aff),'puis '+r.haut.aff),el('span',{cls:'etat'},ico(g),t)));
+const ligneDuo=(r,t,g,titre,sous)=>el('li',{},el('button',{type:'button',cls:'paire',onclick:()=>choisir(r.bas.id,r.haut.id,true)},el('span',{cls:'mini',css:{'--h':r.haut.jus,'--f':r.bas.jus}}),el('span',{},el('b',{},titre||r.bas.aff),sous||'puis '+r.haut.aff),el('span',{cls:'etat'},ico(g),t)));
 function rendreDuos(){
- const G=Object.values(brut.duos).filter(d=>par(d.a)&&par(d.b)).sort((x,y)=>(y.cree||0)-(x.cree||0)),pris=new Set(G.map(d=>cle(d.a,d.b)));if(etat.a)pris.add(cle(etat.a,etat.b));
- const vu={},I=[];for(const r of paires()){if(I.length===3||r.n<1)break;const k=cle(r.bas.id,r.haut.id);if(pris.has(k)||(vu[r.bas.id]||0)>1||(vu[r.haut.id]||0)>1)continue;vu[r.bas.id]=(vu[r.bas.id]||0)+1;vu[r.haut.id]=(vu[r.haut.id]||0)+1;I.push(r)}
+ const G=Object.values(brut.duos).filter(d=>par(d.a)&&par(d.b)).sort((x,y)=>(y.cree||0)-(x.cree||0));
  $('#gardes-l').replaceChildren(...G.map(d=>{const r=accord(par(d.a),par(d.b));return d.etat==='valide'?ligneDuo(r,'Validé','g2'):d.etat==='rate'?ligneDuo(r,'Raté','g0'):ligneDuo(r,'À tester','g1')}));
- $('#idees-l').replaceChildren(...I.map(r=>ligneDuo(r,niv(r.n),goutte(r.n))));
- $('#gardes').hidden=!G.length;$('#idees').hidden=!I.length;$('#duos').hidden=!G.length&&!I.length}
+ // Pour chacun des deux parfums choisis, ses meilleurs partenaires dans la collection
+ const p=par(etat.a),q=par(etat.b),ok=p&&q&&etat.parfums.length>2,r=ok&&accord(p,q);
+ $('#accords').replaceChildren(...(ok?[r.bas,r.haut]:[]).map(x=>{const L=partenaires(x).filter(u=>u.x!==p&&u.x!==q),oui=L.filter(u=>u.r.n===2).length;return el('div',{},el('h2',{},'Avec '+x.aff),el('ul',{},L.slice(0,3).map(u=>ligneDuo(u.r,niv(u.r.n),goutte(u.r.n),u.x.aff,u.r.bas===x?'par-dessus':'en premier'))),L.length>3&&el('button',{type:'button',cls:'b',onclick:()=>ouvrirChoix(x.id)},oui>3?`Voir les ${oui} qui vont bien`:'Voir toute la collection'))}));
+ $('#gardes').hidden=!G.length;$('#accords').hidden=!ok;$('#duos').hidden=!G.length&&!ok}
 // Même parfum malgré les accents, la concentration entre parenthèses ou le nom arabe après « / »
 const cleNom=s=>cleLatine(s)||String(s).trim();
 const cleLatine=s=>norm(String(s).split(' / ')[0].replace(/\([^)]*\)/g,' ')).replace(/\b(eau de parfum|eau de toilette|eau de cologne|extrait de parfum|essence de parfum|edp|edt|edc)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
@@ -443,20 +515,27 @@ function trier(A){const libres=new Set(etat.parfums),prendre=(x,ok)=>{for(const 
 const cherche=(p,q)=>norm(p.nom+' '+p.maison+' '+p.fam.join(' ')+' '+[...p.tete,...p.coeur,...p.fond].join(' ')).includes(norm(q));
 function rendreRayon(){
  const n=etat.parfums.length,t=$('#tri').value,q=n>6?$('#filtre').value:'';
- $('#compte').textContent=n?`Ma collection, ${pluriel(n,'parfum')}`:'Ma collection';$('#outils').hidden=n<7;$('#vide').hidden=n>0||!etat.pret;
- const L=etat.parfums.filter(p=>!q||cherche(p,q)).sort((x,y)=>t==='w'||n<7?x.vide-y.vide||y.w-x.w:x[t].localeCompare(y[t],'fr')||x.nom.localeCompare(y.nom,'fr'));
- $('#rayon').replaceChildren(...(L.length||!q?L.map(p=>el('li',{cls:'mouillette',css:{'--j':p.jus}},el('button',{type:'button',cls:'qui',onclick:()=>n>1?ouvrirChoix(p.id):ouvrirFiche(p.id)},el('b',{},p.aff),`${p.maison?p.maison+', ':''}${p.vide?'notes à compléter':lourdeur(p.w)}`),el('button',{type:'button',cls:'mod','aria-label':'Modifier '+p.aff,onclick:()=>ouvrirFiche(p.id)},ico('crayon')))):[el('li',{},`Aucun parfum ne correspond à « ${q} ».`)]))}
+ $('#compte').textContent=n?`Ma collection, ${pluriel(n,'parfum')}`:'Ma collection';$('#outils').hidden=n<7;$('#copier').hidden=!SITE||n<2;$('#vide').hidden=n>0||!etat.pret;
+ const L=etat.parfums.filter(p=>!q||cherche(p,q)).sort((x,y)=>t==='w'||n<7?y.w-x.w:x[t].localeCompare(y[t],'fr')||x.nom.localeCompare(y.nom,'fr'));
+ $('#rayon').replaceChildren(...(L.length||!q?L.map(p=>el('li',{cls:'mouillette',css:{'--j':p.jus}},el('button',{type:'button',cls:'qui',onclick:()=>n>1?ouvrirChoix(p.id):ouvrirFiche(p.id)},el('b',{},p.aff),`${p.maison?p.maison+', ':''}${lourdeur(p.w)}${p.est?', notes estimées':''}`),el('button',{type:'button',cls:'mod','aria-label':'Modifier '+p.aff,onclick:()=>ouvrirFiche(p.id)},ico('crayon')))):[el('li',{},`Aucun parfum ne correspond à « ${q} ».`)]))}
 
 /* ---------- Choisir un partenaire ---------- */
 let ancre=null;
-function ouvrirChoix(id){ancre=id;$('#choix-q').value='';$('#choix-q').hidden=etat.parfums.length<9;$('#choix-t').textContent='Avec '+par(id).aff;rendreChoix();$('#choix').showModal();$('#choix .corps').scrollTop=0}
-function rendreChoix(){const p=par(ancre);if(!p)return;const q=$('#choix-q').value;
- const L=etat.parfums.filter(x=>x!==p&&(!q||cherche(x,q))).map(x=>({x,r:accord(p,x)})).sort((u,v)=>v.r.n-u.r.n||v.r.sc-u.r.sc);
- $('#choix-l').replaceChildren(...(L.length?L.map(({x,r})=>el('li',{},el('button',{type:'button',cls:'ligne',onclick:()=>{$('#choix').close();choisir(p.id,x.id,true)}},el('span',{cls:'pastille',css:{'--j':x.jus}}),el('span',{},el('b',{},x.aff),x.maison),el('span',{cls:'etat'},r.n<0?null:ico(goutte(r.n)),niv(r.n))))):[el('li',{},'Aucun parfum trouvé.')]))}
+function ouvrirChoix(id){ancre=id;$('#choix-q').value='';$('#choix-q').hidden=etat.parfums.length<9;$('#choix-t').textContent='Avec '+par(id).aff;rendreChoix();if(!$('#choix').open)$('#choix').showModal();$('#choix .corps').scrollTop=0}
+// La raison en une ligne : note commune, sinon familles qui s'accordent ou se gênent
+const court=r=>r.n===0?(r.lourds?'Trop intenses ensemble.':r.moins?phrase(r.moins,false):'Peu de points communs.'):r.com.length?`En commun : ${liste(r.com.slice(0,3))}.`:r.plus?phrase(r.plus,true):'Rien ne les oppose.';
+function rendreChoix(){const p=par(ancre);if(!p)return;const q=$('#choix-q').value,T=partenaires(p),oui=T.filter(u=>u.r.n===2).length,L=T.filter(u=>!q||cherche(u.x,q));
+ $('#choix-n').textContent=typo(oui?`${pluriel(oui,'parfum')} de ta collection ${oui>1?'vont':'va'} bien avec. Touche celui que tu veux porter.`:'Aucun accord évident dans ta collection, mais tu peux essayer à petite dose.');
+ const G=[[2,'Vont bien avec'],[1,'À petite dose'],[0,'À éviter']].flatMap(([n,t])=>{const M=L.filter(u=>u.r.n===n);return M.length?[el('li',{},el('h3',{},`${t} (${M.length})`)),...M.map(({x,r})=>el('li',{},el('button',{type:'button',cls:'ligne',onclick:()=>{$('#choix').close();choisir(p.id,x.id,true)}},el('span',{cls:'pastille',css:{'--j':x.jus}}),el('span',{},el('b',{},x.aff),x.maison,el('small',{},court(r)+(x.est||p.est?' Estimation.':''))))))]:[]});
+ $('#choix-l').replaceChildren(...(G.length?G:[el('li',{},'Aucun parfum trouvé.')]))}
 $('#choix-q').addEventListener('input',rendreChoix);
 $('#jus-haut').onclick=()=>{const r=accord(par(etat.a),par(etat.b));ouvrirChoix(r.bas.id)};
 $('#jus-bas').onclick=()=>{const r=accord(par(etat.a),par(etat.b));ouvrirChoix(r.haut.id)};
-$('#surprise').onclick=()=>{const k=cle(etat.a,etat.b),P=paires().filter(r=>r.n>=0&&cle(r.bas.id,r.haut.id)!==k&&brut.duos[cle(r.bas.id,r.haut.id)]?.etat!=='rate'),B=P.filter(r=>r.n===2),L=B.length?B:P;if(L.length){const r=L[Math.floor(Math.random()*L.length)];choisir(r.bas.id,r.haut.id,true)}};
+// Un parfum au hasard dans toute la collection, puis l'un de ses meilleurs partenaires. Les derniers sortis attendent leur tour.
+let sortis=[];
+$('#surprise').onclick=()=>{const P=etat.parfums,F=P.filter(p=>!sortis.includes(p.id)),un=L=>L[Math.floor(Math.random()*L.length)],k=cle(etat.a,etat.b),p=un(F.length?F:P);
+ const L=partenaires(p).filter(u=>cle(p.id,u.x.id)!==k&&brut.duos[cle(p.id,u.x.id)]?.etat!=='rate');if(!L.length)return;const n=L[0].r.n,u=un(L.filter(u=>u.r.n===n).slice(0,15));
+ sortis=[p.id,...sortis].slice(0,Math.floor(P.length*.6));choisir(p.id,u.x.id,true)};
 $('#filtre').addEventListener('input',rendreRayon);$('#tri').addEventListener('change',rendreRayon);
 
 /* ---------- Duos gardés ---------- */
@@ -480,7 +559,7 @@ $('#demander').onclick=async()=>{const p=par(etat.a),q=par(etat.b),r=accord(p,q)
 
 /* ---------- Ajouter ---------- */
 let trouves=[],arret=null;
-const ouvrirAjout=()=>{if(SITE)ouvrirFiche(null);else $('#ajout').showModal()};$('#ouvrir-ajout').onclick=ouvrirAjout;
+const ouvrirAjout=()=>{if(SITE)ouvrirRef();else $('#ajout').showModal()};$('#ouvrir-ajout').onclick=ouvrirAjout;
 $('#captures').onchange=()=>{const n=$('#captures').files.length;$('#captures-t').textContent=n?`${pluriel(n,'capture')} prête${n>1?'s':''}`:'Ou des captures de ta collection Parfumo'};
 const progres=t=>{const p=$('#progres');p.textContent=t;p.hidden=!t};
 const consigne=(L,web)=>`${web?'Cherche sur le web la pyramide olfactive publiée pour chaque parfum, puis donne':'Tu connais bien la parfumerie. Donne'} la fiche de chaque parfum de la liste. Réponds seulement par un tableau JSON, un objet par parfum, dans le même ordre :
@@ -556,8 +635,7 @@ $('#csv').onchange=async()=>{const f=$('#csv').files[0];if(!f)return;$('#csv-t')
  const L=export_.listes,s=$('#csv-liste');$('#csv-liste-l').hidden=!L.length;s.replaceChildren(...L.map(x=>el('option',{value:x},x)));const j=L.find(x=>JAI.test(norm(x)));if(j)s.value=j;rendreSync()};
 $('#csv-liste').onchange=rendreSync;
 $('#csv-ok').onclick=async()=>{const N=export_.neufs;if(ia){$('#sync').close();$('#ajout').showModal();retrouver(N.map(x=>[x.nom,x.maison,x.conc].filter(Boolean).join(', ')),[],true);return}
- const b=$('#csv-ok');b.disabled=true;try{for(const x of N){const p=propre('x',{...x,conc:x.conc||undefined,jus:TEINTES[(cleNom(x.nom).length*7+x.maison.length)%TEINTES.length]});await poser('parfums',slug(p),{...sac(p),cree:Date.now()})}$('#sync').close();dire(`${pluriel(N.length,'parfum')} ajouté${N.length>1?'s':''}. Complète leurs notes pour avoir un verdict.`)}catch(e){$('#csv-bilan').textContent=panne(e)}finally{b.disabled=false}};
-const TEINTES=['#c98a3a','#a8455a','#6f8f86','#7a5aa0','#d2a24c','#4f7391','#b5653a','#8a6b4f'];
+ const b=$('#csv-ok');b.disabled=true;try{for(const x of N){const p={nom:x.nom,maison:x.maison||'',conc:x.conc||'Eau de parfum',fam:[],tete:[],coeur:[],fond:[],jus:'',poids:null,src:''};await poser('parfums',slug(p),{...p,cree:Date.now()})}$('#sync').close();dire(`${pluriel(N.length,'parfum')} ajouté${N.length>1?'s':''}. Je cherche leurs notes.`);completerNotes()}catch(e){$('#csv-bilan').textContent=panne(e)}finally{b.disabled=false}};
 
 /* ---------- Fiche d'un parfum ---------- */
 let enCours=null;
@@ -565,20 +643,86 @@ $('#f-conc').append(...Object.keys(CONC).map(c=>el('option',{},c)));
 for(let i=0;i<3;i++)$('#f-fam'+i).append(...(i?[el('option',{value:''},'Aucune')]:[]),...FAMS.map(f=>el('option',{value:f},cap(f))));
 const coupe=s=>s.split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
 const lireFiche=()=>({nom:$('#f-nom').value.trim(),maison:$('#f-maison').value.trim(),conc:$('#f-conc').value,jus:$('#f-jus').value,fam:[0,1,2].map(i=>$('#f-fam'+i).value).filter(Boolean),tete:coupe($('#f-tete').value),coeur:coupe($('#f-coeur').value),fond:coupe($('#f-fond').value),poids:$('#f-main').checked?+$('#f-poids').value:null,src:$('#f-src').dataset.u||''});
+let auto={fam:true,jus:true}; // familles et couleur suivent les notes tant qu'on n'y touche pas
+const etatF=t=>{const e=$('#f-etat');e.textContent=typo(t);e.hidden=!t};
+function source(u){const s=$('#f-src');s.dataset.u=u||'';s.hidden=!u;if(u){let x='';try{x=new URL(u).hostname.replace(/^www\./,'')}catch{}s.replaceChildren('Notes trouvées sur ',el('a',{href:u,css:{color:'inherit'}},x||'cette page'))}}
+const mettreFam=f=>{if(f[0])for(let i=0;i<3;i++)$('#f-fam'+i).value=f[i]||''};
 function remplirFiche(d){$('#f-nom').value=d.nom||'';$('#f-maison').value=d.maison||'';$('#f-conc').value=d.conc||'Eau de parfum';$('#f-jus').value=d.jus||'#c98a3a';for(let i=0;i<3;i++)$('#f-fam'+i).value=d.fam?.[i]||(i?'':'floral');for(const k of['tete','coeur','fond'])$('#f-'+k).value=(d[k]||[]).join(', ');$('#f-main').checked=d.poids!=null;if(d.poids!=null)$('#f-poids').value=d.poids;
- const s=$('#f-src');s.dataset.u=d.src||'';s.hidden=!d.src;if(d.src){let h='';try{h=new URL(d.src).hostname.replace(/^www\./,'')}catch{}s.replaceChildren('Notes trouvées sur ',el('a',{href:d.src,css:{color:'inherit'}},h||'cette page'))}$('#f-err').hidden=true;majPoids()}
-function majPoids(){const m=$('#f-main').checked,w=propre('x',{...lireFiche(),poids:null}).w;if(!m)$('#f-poids').value=w;$('#f-poids').disabled=!m;$('#f-poids-t').textContent=typo(m?`Poids : ${fr(+$('#f-poids').value)} sur 10`:`Poids calculé : ${fr(w)} sur 10, ${lourdeur(w)}`)}
-function ouvrirFiche(id){enCours=id;const p=id&&par(id);$('#fiche-t').textContent=p?p.aff:'Nouveau parfum';$('#supprimer').hidden=!p;remplirFiche(p?sac(p):{});$('#fiche').showModal();$('#formulaire').scrollTop=0}
+ source(d.src);$('#f-texte').value='';$('#f-coller').open=false;etatF('');$('#f-err').hidden=true;majPoids()}
+// Verse des notes trouvées ou collées dans la fiche, sans écraser le nom déjà écrit
+function verser(d){for(const k of['nom','maison'])if(d[k]&&!$('#f-'+k).value.trim())$('#f-'+k).value=d[k];for(const k of['tete','coeur','fond'])$('#f-'+k).value=(d[k]||[]).join(', ');const f=d.fam?.length?d.fam:famNotes(d);mettreFam(f);if(auto.jus&&f.length)$('#f-jus').value=teinte(f,$('#f-nom').value);source(d.src);majPoids()}
+function majPoids(e){const c=e?.target?.id||'';if(/^f-fam/.test(c))auto.fam=false;if(c==='f-jus')auto.jus=false;
+ if(/^f-(tete|coeur|fond|nom)$/.test(c)&&auto.fam){const d=lireFiche(),f=famNotes(d),g=f.length?f:deviner(d);mettreFam(g);if(auto.jus&&g.length)$('#f-jus').value=teinte(g,d.nom)}
+ const m=$('#f-main').checked,w=propre('x',{...lireFiche(),poids:null}).w;if(!m)$('#f-poids').value=w;$('#f-poids').disabled=!m;$('#f-poids-t').textContent=typo(m?`Poids : ${fr(+$('#f-poids').value)} sur 10`:`Poids calculé : ${fr(w)} sur 10, ${lourdeur(w)}`);
+ const q=encodeURIComponent([$('#f-nom').value,$('#f-maison').value,'notes'].join(' ').trim());$('#lien-fr').href=`https://www.google.com/search?q=${q}+site%3Afragrantica.fr`;$('#lien-pa').href=`https://www.google.com/search?q=${q}+site%3Aparfumo.com`}
+function ouvrirFiche(id,modele){enCours=id;const p=id&&par(id),neuf=!p||p.est;auto={fam:neuf,jus:neuf};$('#fiche-t').textContent=p?p.aff:'Nouveau parfum';$('#supprimer').hidden=!p;remplirFiche(p?sac(p):modele||{});if(p?.est)etatF(p.cherche?'Notes introuvables automatiquement : les familles sont devinées. Colle ses notes ci-dessus pour un vrai verdict.':'Familles devinées d’après le nom, en attendant ses notes.');if(modele)etatF(modele.fond||modele.coeur?'Fiche remplie. Vérifie, puis enregistre.':'');if(p?.est&&p.cherche||modele&&!modele.coeur)$('#f-coller').open=true;$('#fiche').showModal();$('#formulaire').scrollTop=0}
 $('#formulaire').addEventListener('input',majPoids);
+$('#f-cherche').onclick=async()=>{const b=$('#f-cherche'),d=lireFiche();if(!d.nom){etatF('Écris d’abord le nom du parfum.');return}b.disabled=true;etatF('Je cherche ses notes…');
+ try{let f=null;if(SITE)f=await trouver(d);else{const web=!!lim?.webSearch,v=await ia.json(consigne([[d.nom,d.maison,d.conc].filter(Boolean).join(', ')],web),web?{webSearch:true}:{}),x=Array.isArray(v)?v[0]:v,q=x?.nom&&propre('x',x);if(q&&!q.est)f=sac(q)}
+  if(f){verser({...f,maison:d.maison||f.maison});etatF('Notes trouvées. Vérifie, puis enregistre.')}else{etatF(SITE?'Introuvable dans la base. Colle ses notes depuis Fragrantica ou Parfumo.':'Rien trouvé pour ce nom. Vérifie l’orthographe.');$('#f-coller').open=true}}
+ catch(e){etatF(SITE?'La recherche ne répond pas. Réessaie dans un moment, ou colle ses notes.':pepin(e))}finally{b.disabled=false}};
+
+/* Lire des notes copiées à la main sur une page (Fragrantica, Parfumo, une boutique), en français ou en anglais */
+const TOUS=[...new Map(NOTES.flatMap(e=>e.noms).map(n=>[norm(n).replace(/-/g,' '),n]))].sort((a,b)=>b[0].length-a[0].length);
+const SCAN=new RegExp('(?:^|[^a-z])('+TOUS.map(x=>x[0]).join('|')+')(?:s|es|x)?(?=$|[^a-z])','g'),decouper=s=>[...norm(s).replace(/-/g,' ').matchAll(SCAN)].map(m=>TOUS.find(x=>x[0]===m[1])[1]);
+const ETAGES=/(notes?\s+de\s+t[eê]te|top\s+notes?|head\s+notes?|kopfnoten?)|(notes?\s+de\s+c(?:œ|oe)ur|(?:middle|heart)\s+notes?|herznoten?)|(notes?\s+de\s+fond|base\s+notes?|basisnoten?)/gi;
+function lireNotes(t){t=String(t).replace(/\u00a0/g,' ').replace(/\r/g,'').replace(/([A-ZÀ-Þ][^\n,;]{2,40}?)\1/g,'$1');const M=[...t.matchAll(ETAGES)],o={tete:[],coeur:[],fond:[]};
+ const items=(s,en)=>{s=s.split(/\n\s*\n|\.(?:\s|$)|\b(?:perfumers?|parfumeurs?|ratings?|longevity|sillage|community|votes?|read more|lire la suite)\b/i).map(x=>x.replace(/^[\s:–—-]*(?:(?:sont|est|are|is)\b)?[\s:]*/i,'')).find(x=>x.trim())||'';
+  let L=s.split(/[,;•·|/\n\t]+|\s+(?:et|and|und)\s+|\s&\s|\s{2,}/i).map(x=>x.replace(/\([^)]*\)|\d+\s*%?/g,'').trim()).filter(x=>x.length>1&&x.length<120&&!/^(les?|la|the|et|and|des?|notes?)$/i.test(x));
+  if(L.length<3)L=L.flatMap(x=>{const d=x.split(' ').length>3?decouper(x):[];return d.length>1?d:[x]});
+  return uniq(L.filter(x=>x.length<40).map(x=>en?enFr(x):x.toLowerCase())).slice(0,12)};
+ M.forEach((m,i)=>{const k=m[1]?'tete':m[2]?'coeur':'fond';if(!o[k].length)o[k]=items(t.slice(m.index+m[0].length,M[i+1]?.index),/top|head|middle|heart|base/i.test(m[0]))});
+ if(!M.length){const L=uniq(decouper(t).map(enFr));if(L.length<2)return null;o.coeur=L.slice(0,12)}
+ if(!o.tete.length&&!o.coeur.length&&!o.fond.length)return null;
+ const e=t.match(/(?:^|\n)\s*(.{2,60}?)\s+(?:de|by)\s+(.{2,40}?)\s+(?:est un|is an?)\s/i);if(e){o.nom=e[1].trim();o.maison=e[2].trim()}return o}
+$('#f-texte').addEventListener('input',()=>{const t=$('#f-texte').value,v=t.trim()&&lireNotes(t);if(v){verser(v);const n=k=>v[k].length;etatF(`Champs remplis : ${n('tete')} en tête, ${n('coeur')} en cœur, ${n('fond')} en fond. Vérifie, puis enregistre.`)}else etatF(t.trim().length>15?'Je ne reconnais pas de notes dans ce texte. Copie le passage qui parle des notes de tête, de cœur et de fond.':'')});
+
+/* ---------- Recherche dans une base de parfums (API libre de Scento, version site) ---------- */
+const API='https://www.scento.com/api/perfume/v1/',pause=ms=>new Promise(x=>setTimeout(x,ms)),jour=()=>new Date().toLocaleDateString('sv-SE');
+let dernierAppel=0;
+async function scento(q,signal){dernierAppel=Date.now();const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);signal?.addEventListener('abort',()=>c.abort());try{const x=await fetch(API+q,{signal:c.signal});if(!x.ok)throw new Error(x.status);return await x.json()}finally{clearTimeout(t)}}
+const FSC={'sunlit citrus':'agrume','orchard fruit':'fruité','green leaf':'aromatique','petal garden':'floral','white bloom':'floral','powder veil':'poudré','spice route':'épicé','wood & root':'boisé','smoke & leather':'cuir','amber & resin':'ambré','velvet sweet':'gourmand','skin musk':'musqué','salt & mineral':'aquatique','oud court':'oud'};
+const sansConc=s=>String(s).split(' / ')[0].replace(/\s+(eau de parfum|eau de toilette|eau de cologne|extrait de parfum|extrait|parfum)$/i,'');
+const cleRef=(n,m)=>{const M=norm(m||'').split(/[^a-z0-9]+/),k=cleNom(sansConc(n));return k.split(' ').filter(x=>!M.includes(x)).join(' ')||k};
+const memeRef=(n,m,p)=>{if(!memeMaison(m,p.maison))return false;const a=cleRef(n,m),b=cleRef(p.nom,p.maison||m),fin=(x,y)=>y.includes(' ')&&x.endsWith(' '+y);return a===b||fin(a,b)||fin(b,a)};
+let catalogue;const lireCatalogue=()=>catalogue??=(async()=>{try{const x=await fetch('catalogue.txt',{cache:'no-cache'});if(!x.ok)return[];return(await x.text()).split('\n').map(l=>l.trim().split('|')).filter(l=>l.length===7).map(([nom,maison,conc,...z])=>{const[fam,tete,coeur,fond]=z.map(s=>s.split(',').filter(Boolean)),d={nom,maison,conc:concDe(conc)||'Eau de parfum',fam,tete,coeur,fond,src:''};d.jus=teinte(fam,nom);return d})}catch{return[]}})();
+function ficheScento(j){const d=j?.detail;if(!d||d.found===false||!d.name)return null;const y=d.pyramid||{heart:d.notes||[]},t=k=>uniq((y[k]||[]).map(enFr)).slice(0,12),f={nom:sansConc(d.name),maison:String(d.house||''),conc:concDe(d.name.match(/(eau de parfum|eau de toilette|cologne|extrait|\bparfum)$/i)?.[0])||concDe(d.concentration)||'Eau de parfum',tete:t('top'),coeur:t('heart'),fond:t('base')};
+ f.fam=uniq([FSC[norm(d.family||'')],FSC[norm(d.subfamily||'')],...famNotes(f)]).slice(0,3);f.jus=teinte(f.fam,f.nom);f.src=/^https:\/\/www\.scento\.com\//.test(j.scento_page?.url)?j.scento_page.url:'';return f.tete.length+f.coeur.length+f.fond.length?f:null}
+async function trouver(p){if(!/[a-z]/.test(norm(p.nom)))return null;const C=(await lireCatalogue()).filter(d=>memeRef(d.nom,d.maison,p)),c0=C.find(d=>d.conc===p.conc)||C[0];if(c0)return{...c0};const nom=p.nom.split(' / ')[0],bon=j=>j?.detail?.name&&j.detail.found!==false&&memeRef(j.detail.name,j.detail.house,p)?ficheScento(j):null;
+ for(const c of['Parfum','Extrait'].includes(p.conc)?[' '+p.conc,'']:['']){const f=bon(await scento('perfumes/'+encodeURIComponent(`${nom}${c} ${p.maison}`.trim())));if(f)return f;await pause(300)}
+ const s=await scento('perfumes?q='+encodeURIComponent(nom)),m=(s?.detail?.matches||[]).find(m=>memeRef(m.name,m.house,p));if(!m)return null;await pause(300);return bon(await scento('perfumes/'+encodeURIComponent(m.name+' '+m.house)))}
+const suivi=t=>{const e=$('#suivi');e.textContent=typo(t);e.hidden=!t};let enquete=false;
+// Cherche une fois les vraies notes de chaque parfum qui n'en a pas, doucement, puis garde le résultat sur l'appareil
+const reste=()=>{const x=etat.parfums.filter(p=>p.est).length;return x?`${x>1?`${x} parfums ont`:'Un parfum a'} encore des notes estimées d’après le nom et la marque. Touche le crayon pour coller les vraies.`:''};
+async function completerNotes(){if(!SITE||enquete)return;const L=etat.parfums.filter(p=>p.est&&!(Date.now()-Date.parse(p.cherche)<30*864e5));if(!L.length){suivi(reste());return}enquete=true;let n=0,ok=0,ko=0;
+ try{for(const p of L){suivi(`Je cherche les notes de tes parfums : ${++n} sur ${L.length}`);let f=null;try{f=await trouver(p);ko=0}catch{if(++ko>2)throw 0;continue}
+   const d=brut.parfums[p.id];if(!d||!propre('x',d).est)continue;modifs[p.id]=f?{...d,fam:f.fam,tete:f.tete,coeur:f.coeur,fond:f.fond,jus:f.jus,src:f.src,cherche:jour()}:{...d,cherche:jour()};if(f)ok++;
+   if(n%8===0){recoller();maj()}await pause(Math.max(20,300-(Date.now()-dernierAppel)))}
+  recoller();maj();suivi(`${ok?`Notes trouvées pour ${pluriel(ok,'parfum')}. `:''}${reste()}`)}
+ catch{recoller();maj();suivi('La recherche des notes ne répond pas. Elle reprendra à la prochaine ouverture ; en attendant, les familles sont estimées.')}finally{enquete=false}}
+let minRef,ctlRef;const infoRef=t=>{const e=$('#ref-info');e.textContent=typo(t);e.hidden=!t},aideRef=$('#ref-info').textContent;
+function ouvrirRef(){$('#ref-q').value='';$('#ref-l').replaceChildren();infoRef(aideRef);$('#ref-main').textContent='Créer la fiche moi-même';$('#ref').showModal();$('#ref-q').focus()}
+$('#ref-q').addEventListener('input',()=>{clearTimeout(minRef);ctlRef?.abort();const q=$('#ref-q').value.trim();$('#ref-main').textContent=q?typo(`Créer la fiche de « ${q} »`):'Créer la fiche moi-même';if(q.length<2){$('#ref-l').replaceChildren();infoRef(aideRef);return}infoRef('Recherche…');minRef=setTimeout(()=>chercherRef(q),350)});
+const dejaRef=m=>{const c=concDe(String(m.nom).match(/(eau de parfum|eau de toilette|cologne|extrait|\bparfum)$/i)?.[0])||m.conc;return etat.parfums.some(p=>cleRef(m.nom,m.maison)===cleRef(p.nom,p.maison)&&memeMaison(m.maison,p.maison)&&(!c||p.conc===c))};
+const rendreRef=M=>$('#ref-l').replaceChildren(...M.map(m=>el('li',{},el('button',{type:'button',cls:'ligne',onclick:e=>prendreRef(m,e.currentTarget)},el('span',{cls:'pastille',css:{'--j':TEINTE[m.fam]||'#b08d6a'}}),el('span',{},el('b',{},m.nom),[m.maison,m.fam].filter(Boolean).join(', ')),el('span',{cls:'etat'},dejaRef(m)?'Déjà là':'Choisir')))));
+async function chercherRef(q){const c=ctlRef=new AbortController(),mots_=norm(q).replace(/,/g,' ').split(' ').filter(Boolean);
+ const A=(await lireCatalogue()).filter(d=>{const s=norm(d.nom+' '+d.maison);return mots_.every(x=>s.includes(x))}).slice(0,8).map(d=>({nom:d.nom,maison:d.maison,conc:d.conc,fam:d.fam[0],fiche:d}));if(c!==ctlRef)return;if(A.length)rendreRef(A);
+ try{const j=await scento('perfumes?q='+encodeURIComponent(q.replace(/,/g,' ')),c.signal);if(c!==ctlRef)return;const B=(j?.detail?.matches||[]).filter(m=>m?.name).map(m=>({nom:String(m.name),maison:String(m.house||''),fam:FSC[norm(m.family||'')]})).filter(m=>!A.some(x=>cleNom(x.nom)===cleNom(m.nom)&&memeMaison(x.maison,m.maison))),M=[...A,...B].slice(0,14);
+  infoRef(M.length?'':`Rien pour « ${q} ». Crée sa fiche : tu pourras y coller les notes copiées sur Fragrantica ou Parfumo.`);rendreRef(M)}
+ catch{if(c!==ctlRef||$('#ref-q').value.trim()!==q)return;infoRef(A.length?'':'La recherche ne répond pas. Réessaie, ou crée la fiche toi-même.')}}
+async function prendreRef(m,b){b.disabled=true;let f=m.fiche?{...m.fiche}:null;if(!f){infoRef('Je remplis la fiche…');try{f=ficheScento(await scento('perfumes/'+encodeURIComponent(m.nom+' '+m.maison)))}catch{}}
+ b.disabled=false;infoRef('');$('#ref').close();ouvrirFiche(null,f||{nom:m.nom,maison:m.maison,fam:m.fam?[m.fam]:[]})}
+$('#ref-main').onclick=()=>{const[nom,...m]=$('#ref-q').value.split(',').map(x=>x.trim());$('#ref').close();ouvrirFiche(null,{nom,maison:m.join(', '),fam:deviner({nom,maison:m.join(' ')})})};
+$('#copier').onclick=async()=>{const t=[...etat.parfums].sort((a,b)=>a.nom.localeCompare(b.nom,'fr')).map(p=>[p.nom,p.maison,p.conc].filter(Boolean).join(', ')+(p.est?' (notes à trouver)':'')).join('\n');try{await navigator.clipboard.writeText(t)}catch{const a=el('textarea',{css:{position:'fixed',top:'0',opacity:'0'}});a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}dire('Liste copiée')};
 $('#formulaire').onsubmit=async e=>{e.preventDefault();const d=lireFiche(),b=$('#formulaire [type=submit]');if(!d.nom)return;b.disabled=true;
- try{const id=enCours||slug(d);await poser('parfums',id,{...d,cree:brut.parfums[id]?.cree||Date.now()});$('#fiche').close();dire(enCours?'Fiche enregistrée':'Parfum ajouté')}
+ try{const id=enCours||slug(d);await poser('parfums',id,{...d,cree:brut.parfums[id]?.cree||Date.now()});$('#fiche').close();dire(enCours?'Fiche enregistrée':'Parfum ajouté');completerNotes()}
  catch(x){$('#f-err').textContent=panne(x);$('#f-err').hidden=false}finally{b.disabled=false}};
 $('#supprimer').onclick=async()=>{const id=enCours,d=brut.parfums[id];if(!d)return;try{await oter('parfums',id);$('#fiche').close();dire(`${d.nom} supprimé`,()=>poser('parfums',id,{...d}).catch(e=>dire(panne(e))))}catch(x){$('#f-err').textContent=panne(x);$('#f-err').hidden=false}};
 
 /* ---------- Fenêtres et démarrage ---------- */
 for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-ferme]'))d.close()})}
 $('#ajout').addEventListener('close',()=>{arret?.abort();if(!trouves.length){progres('');$('#saisie').hidden=false}});
-function avecIA(){const ok=!!ia;for(const s of['#noms','#chercher'])$(s).closest('label,button').hidden=!ok;$('#zone-captures').hidden=!ok||!lim?.images;$('#manuel').classList.toggle('plein',!ok);rendreAvis(avis.get(dernier))}
+function avecIA(){const ok=!!ia;for(const s of['#noms','#chercher'])$(s).closest('label,button').hidden=!ok;$('#zone-captures').hidden=!ok||!lim?.images;$('#manuel').classList.toggle('plein',!ok);$('#f-cherche').hidden=!SITE&&!ok;rendreAvis(avis.get(dernier))}
 (async()=>{try{ia=await window.claude?.use?.('sample')??null}catch{ia=null}if(ia)lim=await ia.limits().catch(()=>null);avecIA()})();
 avecIA();
 const chaud=window.claude?.hot;
