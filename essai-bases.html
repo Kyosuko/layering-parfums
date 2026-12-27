@@ -6,6 +6,9 @@ const post=(u,b,h={})=>fetch(u,{method:'POST',headers:{'content-type':'applicati
 async function mcp(nom,u){dit('=== '+nom+' '+u);try{let x=await post(u,{id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'layering-parfums',version:'1'}}});const s=x.headers.get('mcp-session-id');dit('init '+x.status+' session '+s+' '+(await lit(x)).slice(0,300));const h=s?{'mcp-session-id':s}:{};
  try{x=await post(u,{method:'notifications/initialized'},h);dit('notif '+x.status)}catch(e){dit('notif bloquée '+e.message)}
  x=await post(u,{id:2,method:'tools/list',params:{}},h);const j=JSON.parse(await lit(x));dit('outils '+x.status+' '+j.result.tools.map(t=>t.name+' '+JSON.stringify(t.inputSchema.properties)).join('\n   ').slice(0,3500))}catch(e){dit('BLOQUÉ : '+e.message)}dit('')}
-(async()=>{for(const[n,u]of[['Perfume Picks','https://mcp.perfumepicks.app'],['Perfume Picks bis','https://jdkwlwyysgofljkobpmr.supabase.co/functions/v1/mcp'],['ScentVerdict','https://scentverdict.com/mcp'],['Parfica','https://parfica.com/mcp']])await mcp(n,u);
-for(const u of['https://parfumbible.com/api/v1/openapi.json','https://parfumbible.com/openapi.json','https://parfumbible.com/developers/']){try{const x=await fetch(u);dit('Parfum Bible '+u+' '+x.status+' '+(await x.text()).slice(0,300))}catch(e){dit('Parfum Bible BLOQUÉ '+u+' '+e.message)}}dit('FINI')})();
+const U='https://mcp.perfumepicks.app';let n=9;
+const outil=async(name,args)=>{const t0=performance.now(),x=await post(U,{id:++n,method:'tools/call',params:{name,arguments:args}}),t=await lit(x);dit('### '+name+' '+JSON.stringify(args)+' → '+x.status+' '+Math.round(performance.now()-t0)+' ms');return t};
+(async()=>{const Q=new URLSearchParams(location.search);if(Q.get('d')){dit(await outil('get_fragrance',{slug_or_name:Q.get('d')}));dit('FINI');return}
+ if(Q.get('s')){dit(await outil('search_fragrances',{query:Q.get('s'),limit:10}));dit('FINI');return}
+ for(const q of(Q.get('l')||'').split('|').filter(Boolean)){const t=await outil('search_fragrances',{query:q,limit:5});let r=t;try{const j=JSON.parse(t),c=j.result.content?.[0]?.text,k=j.result.structuredContent||JSON.parse(c);r=JSON.stringify((k.results||k.fragrances||k).map?.(f=>[f.name,f.brand||f.brand_name,f.slug])||k).slice(0,700)}catch(e){r=t.slice(0,500)}dit(r)}dit('FINI')})();
 </script></body></html>
